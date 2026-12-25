@@ -1,0 +1,15 @@
+{
+    "errors": [
+        {
+            "code": "<CODIGO>",
+            "title": "<TITULO>",
+            "detail": "<DETALHE>",
+            "metaError": [
+                {
+                    "protocolNumber": "<NUMERO_PROTOCOLO>",
+                    "transactionIdentifications": ["<NUMEROS_IDENTIFICADOR_TRANSACAO>"]
+                }
+            ]
+        }
+    ]
+}

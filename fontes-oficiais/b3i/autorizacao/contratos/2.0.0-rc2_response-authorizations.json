@@ -1,0 +1,261 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "Exclusivo STVM - Serviço para obter o token de autorização do Investidor junto ao custodiante origem enviando o aceite (ou não) da portabilidade por parte do investidor. Custodiante Origem ? B3 (Portabilidade pode ter iniciado no Custodiante Destino ou Área do Investidor).",
+    "version": "2.0.0-rc2",
+    "title": "B3 Investidor - STVM - Response Authorization"
+  },
+  "schemes": [
+    "https"
+  ],
+  "basePath": "/api/response-authorizations/v2",
+  "host": "Caminho_backend",
+  "tags": [
+    {
+      "name": "Token"
+    }
+  ],
+  "paths": {
+    "/tokens": {
+      "post": {
+        "tags": [
+          "Token"
+        ],
+        "summary": "Envio do aceite (ou não) da portabilidade por parte do investidor.",
+        "operationId": "TokenPost",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "AuthorizationTokenReqPost",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/AuthorizationTokenReqPost"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "headers": {
+              "x-v": {
+                "type": "string",
+                "maxLength": 20,
+                "minLength": 9,
+                "description": "Versão da API. Ex: 1.0.0-rc1"
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "AuthorizationTokenReqPost": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "$ref": "#/definitions/DataToken"
+        }
+      },
+      "required": [
+        "data"
+      ]
+    },
+    "DataToken": {
+      "type": "object",
+      "properties": {
+        "investor": {
+          "$ref": "#/definitions/Investor"
+        },
+        "authorization": {
+          "$ref": "#/definitions/Authorization"
+        },
+        "protocolNumber": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Número do protocolo gerado pela Área do Investidor.",
+          "example": "20241214005224751927"
+        },
+        "requestedTransactionId": {
+          "type": "string",
+          "maxLength": 36,
+          "description": "ID de transação interno do Custodiante (não é trafegado nas mensagens do iMercado).",
+          "example": "BTG-909103090009"
+        },
+        "transactionDateTime": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data e hora da solicitação. (Formato : YYYY-MM-DDTHH:MM:SSZ)",
+          "example": "2024-01-01T08:00:00.0Z"
+        },
+        "transactionTypeCode": {
+          "type": "integer",
+          "format": "int32",
+          "enum": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "minimum": 1,
+          "maximum": 4,
+          "description": "Indica o fluxo origem da portabilidade.  Valores válidos: 1 - Solicitação de listados iniciada pela Área do Investidor 2 - Solicitação de balcão iniciada pela Área do Investidor 3 - Solicitação iniciada no Custodiante Destino 4 - Solicitação iniciada no Custodiante Origem",
+          "example": 3
+        },
+        "assetsAccount": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/AssetsAccount"
+          }
+        }
+      },
+      "required": [
+        "protocolNumber",
+        "requestedTransactionId",
+        "transactionDateTime",
+        "transactionTypeCode",
+        "investor",
+        "authorization"
+      ]
+    },
+    "Investor": {
+      "type": "object",
+      "properties": {
+        "investorName": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Nome do investidor",
+          "example": "Rodrigo Magalhães Vasco"
+        },
+        "documentNumber": {
+          "type": "string",
+          "maxLength": 23,
+          "description": "Número do documento, com zero a esquerda",
+          "example": "00011122299"
+        },
+        "documentTypeName": {
+          "type": "string",
+          "enum": [
+            "CPF",
+            "CNPJ"
+          ],
+          "maxLength": 4,
+          "description": "Tipo de documento do Investidor.  Domínio: CPF, CNPJ",
+          "example": "CPF"
+        }
+      },
+      "required": [
+        "investorName",
+        "documentNumber",
+        "documentTypeName"
+      ]
+    },
+    "Authorization": {
+      "type": "object",
+      "properties": {
+        "authorizationToken": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Token de autorização de portabilidade de ativos",
+          "example": "155082098e134fa14279e7baa4cf8270"
+        },
+        "authorizedIndicator": {
+          "type": "boolean",
+          "description": "Indica se o Investidor autorizou. true = Investidor autorizou na origem false = Investidor não autorizou na origem ",
+          "example": true
+        },
+        "authorizedDescription": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Descrição da autorização. Obrigatório se authorizedIndicator  = false",
+          "example": "Sucesso"
+        }
+      },
+      "required": [
+        "authorizationToken",
+        "authorizedIndicator"
+      ]
+    },
+    "AssetsAccount": {
+      "type": "object",
+      "properties": {
+        "originAccountNumber": {
+          "type": "string",
+          "maxLength": 15,
+          "description": "Número da conta do Investidor na origem, de onde sairão os ativos listados abaixo.",
+          "example": "1234"
+        },
+        "accountTypeCode": {
+          "type": "string",
+          "enum": [
+            "LISTADOS",
+            "BALCAO",
+            "OUTROS"
+          ],
+          "maxLength": 22,
+          "description": "Informa o tipo da conta  LISTADOS BALCAO OUTROS  OUTROS compete a qualquer conta referente a produtos que não estão na B3, ou seja, não seja LISTADO ou BALCAO",
+          "example": "LISTADOS"
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Asset"
+          }
+        }
+      }
+    },
+    "Asset": {
+      "type": "object",
+      "properties": {
+        "assetCode": {
+          "type": "string",
+          "maxLength": 14,
+          "description": "Esse campo poderá ser retornado códigos diferente, como: Código negociação (ticker); Código IF (balcão   outros); CNPJ fundo (fundos não registrados);",
+          "example": "PETR4"
+        },
+        "assetQuantity": {
+          "type": "number",
+          "format": "double",
+          "pattern": "(\\d{1,10})(\\.\\d{1,2})?$",
+          "description": "Quantidade só é obrigatória se eventIndicator for false.",
+          "example": 5000
+        },
+        "eventIndicator": {
+          "type": "boolean",
+          "description": "Indica se o ativo é ou não um evento.",
+          "example": true
+        }
+      }
+    }
+  }
+}

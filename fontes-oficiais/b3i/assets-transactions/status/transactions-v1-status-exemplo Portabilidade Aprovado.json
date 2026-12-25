@@ -1,0 +1,14 @@
+{
+    "data": {
+        "protocolNumber": "20241214005224751927",
+        "investor": {
+            "investorName": "Rodrigo Magalhães Vasco",
+            "documentNumber": "00011122299",
+            "documentTypeName": "CPF"
+        },
+        "authorization": {
+            "authorizedIndicator": true,
+            "authorizedDescription": "Sucesso"
+        }
+    }
+}

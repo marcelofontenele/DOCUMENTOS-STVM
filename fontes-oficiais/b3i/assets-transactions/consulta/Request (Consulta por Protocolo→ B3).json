@@ -1,0 +1,3 @@
+GET /api/assets-transactions/v1/portabilities?
+transactionTypeCode=1&
+protocolNumber=20241214005224751927&page=1
