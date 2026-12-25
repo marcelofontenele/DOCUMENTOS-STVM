@@ -1,0 +1,11 @@
+{
+    "data": {
+        "requesterTransactionId": "B3i-20211021140000322572",
+        "requestedTransactionId": "PARTICIPANTE-909103090009",
+        "documentNumber": "99999999999",
+        "authorizationToken": "155082098e134fa14279e7baa4cf8270",
+        "transactionDateTime": "2021-03-30T14:00:00.001Z",
+        "transactionTypeCode": 1
+    },
+    "errors": []
+}
