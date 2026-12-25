@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--version="1.0"-->
+<xs:schema elementFormDefault="qualified" targetNamespace="urn:b3.264.01.xsd" xmlns="urn:b3.264.01.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="Document" type="Document" />
+  <xs:complexType name="Document">
+    <xs:sequence>
+      <xs:element name="DpstApprvlReq" type="DepositStatusAdvice" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DepositStatusAdvice">
+    <xs:sequence>
+      <xs:element name="Id" minOccurs="1" maxOccurs="1" type="TransactionIdentificationsBVMF2" />
+      <xs:element name="PtyId" minOccurs="1" maxOccurs="1" type="PartyIdentification2Choice" />
+      <xs:element name="DpstId" minOccurs="1" maxOccurs="1" type="SecuritiesTradeDetailsBVMF16" />
+      <xs:element name="DpstSts" minOccurs="1" maxOccurs="1" type="ProcessingStatus74Choice" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TransactionIdentificationsBVMF2">
+    <xs:sequence>
+      <xs:element name="AcctOwnrTxId" minOccurs="1" maxOccurs="1" type="Max35Text" />
+      <xs:element name="AcctSvcrTxId" minOccurs="1" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PartyIdentification2Choice">
+    <xs:sequence>
+      <xs:element name="PrtryId" minOccurs="1" maxOccurs="1" type="GenericIdentification1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GenericIdentification1">
+    <xs:sequence>
+      <xs:element name="Id" minOccurs="1" maxOccurs="1" type="Max35Text" />
+      <xs:element name="Issr" minOccurs="1" maxOccurs="1" type="Max35Text" />
+      <xs:element name="SchmeNm" minOccurs="1" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecuritiesTradeDetailsBVMF16">
+    <xs:sequence>
+      <xs:element name="CmonId" minOccurs="1" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ProcessingStatus74Choice">
+    <xs:sequence>
+      <xs:element name="Prtry" minOccurs="1" maxOccurs="1" type="ProprietaryStatusAndReason6" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ProprietaryStatusAndReason6">
+    <xs:sequence>
+      <xs:element name="PrtrySts" minOccurs="1" maxOccurs="1" type="GenericIdentification30" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GenericIdentification30">
+    <xs:sequence>
+      <xs:element name="Id" minOccurs="1" maxOccurs="1" type="Exact4AlphaNumericText" />
+      <xs:element name="Issr" minOccurs="1" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="Exact4AlphaNumericText">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[a-zA-Z0-9]{4}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max210Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="210" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max35Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="35" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--version="1.2"-->
+<xs:schema elementFormDefault="qualified" targetNamespace="urn:SUPL.seev.040.001.10.xsd" xmlns="urn:SUPL.seev.040.001.10.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="Document" type="Document" />
+  <xs:complexType name="Document">
+    <xs:sequence>
+      <xs:element name="CorpActnInstrCxlReqSDV10" type="CorporateActionInstructionCancellationRequestSDV10" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CorporateActionInstructionCancellationRequestSDV10">
+    <xs:sequence>
+      <xs:element name="CorpActnInstrXtnsn" minOccurs="1" maxOccurs="1" type="SecuritiesTradeDetailsBVMF12" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecuritiesTradeDetailsBVMF12">
+    <xs:sequence>
+      <xs:element name="PlcAndNm" minOccurs="1" maxOccurs="1" type="Max350Text" fixed="//Document/CorpActnInstrCxlReqV10/CorpActnInstr" />
+      <xs:element name="SubAcct" minOccurs="1" maxOccurs="1" type="Max5Text" />
+      <xs:element name="DstrbtnId" minOccurs="1" maxOccurs="1" type="int" />
+      <xs:element name="AssgnmtReqdQty" minOccurs="0" maxOccurs="1" type="DecimalNumber" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="DecimalNumber">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="17" />
+      <xs:totalDigits value="18" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="int">
+    <xs:restriction base="xs:int"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max350Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="350" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max5Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="5" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>
