@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluxo · STVM de saída</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<body data-area="saida" data-page="fluxo">
+<main>
+ <div class="tools" id="filters">
+ <select id="route" aria-label="Iniciador"><option value="both">Todos os inícios</option><option value="origem">Na Toro</option><option value="destino">No destino</option><option value="b3">Área do Investidor</option></select>
+ <select id="product" aria-label="Produto em destaque"><option value="">Todos os produtos</option><option value="rf">RF de balcão</option><option value="rv">Listados / RV</option><option value="fundos">Fundos</option></select>
+ <a class="action" id="switchPage" href="index.html">Ver diagrama ↗</a></div>
+ <div class="traffic" id="traffic">
+ <span class="yes">✓ Conforme no trecho</span><span class="maybe">? A confirmar / risco</span><span class="no">× Divergência no caminho</span>
+ <small>○ Interno · sem veredito B3</small></div>
+ <section id="trace">
+ <div id="chapters" role="group" aria-label="Capítulos do fluxo"></div>
+ <div class="tracebar">
+ <div class="row"><h2 id="traceTitle"></h2><span class="mono" id="traceCount" role="status"></span></div>
+ <p>A seta liga quem envia a quem recebe. Nas rotas, {p} é o protocolo. A busca e os filtros de meio e avaliação consultam todos os capítulos da jornada selecionada.</p>
+ <div class="row">
+ <input id="traceFind" type="search" aria-label="Buscar nas comunicações" placeholder="Buscar rota, fila, mensagem, sistema ou status…">
+ <select id="modality" aria-label="Modalidade"><option value="">Total e parcial</option><option value="total">Total</option><option value="parcial">Parcial</option></select>
+ <select id="medium" aria-label="Filtrar meio"><option value="">Todos os meios</option><option>HTTP</option><option>SQS</option><option>FIX</option><option>SQL</option><option>Rotina</option><option>Interno</option></select>
+ <select id="signal" aria-label="Filtrar avaliação"><option value="">Todas as avaliações</option><option value="yes">Conforme</option><option value="maybe">A confirmar</option><option value="no">Divergência</option><option value="local">Interno</option></select>
+ <div class="tools"><button id="traceReset">Limpar</button><button id="traceToggle">Recolher tudo</button></div>
+ </div></div>
+ <div id="sample" hidden></div>
+ <div class="travel"><aside id="rail" class="rail" aria-label="Ir para uma fase"></aside><div id="journey"></div></div>
+ <div id="pager" class="pager"></div>
+ </section>
+</main>
+<script src="../js/navegacao.js"></script>
+<script src="../js/comum.js"></script>
+<script src="../js/filtros.js"></script>
+<script src="dados/contratos.js"></script>
+<script src="dados/referencias.js"></script>
+<script src="../js/capitulos.js"></script>
+<script src="../js/fluxo.js"></script>
+</body>
+</html>

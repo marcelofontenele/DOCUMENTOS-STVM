@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluxo · STVM de entrada</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<body data-page="fluxo">
+<main>
+ <div class="tools" id="filters">
+ <select id="route" aria-label="Onde foi solicitada"><option value="both">Origem e destino</option><option value="origem">Criada na origem</option><option value="destino" selected>Criada no destino</option><option value="manual">NoMe manual · RF</option></select>
+ <select id="product" aria-label="Produto em destaque"><option value="">Todos os produtos</option><option value="rf">RF de balcão</option><option value="rv">Listados / RV</option><option value="fundos">Fundos</option></select>
+ <a class="action" id="switchPage" href="index.html">Ver diagrama ↗</a></div>
+ <div class="traffic" id="traffic">
+ <span class="yes">✓ Conforme no trecho</span><span class="maybe">? A confirmar / risco</span><span class="no">× Divergência no caminho</span>
+ <small>○ Interno · sem veredito B3</small></div>
+ <section id="trace">
+ <div id="chapters" role="group" aria-label="Capítulos do fluxo"></div>
+ <div class="tracebar">
+ <div class="row"><h2 id="traceTitle"></h2><span class="mono" id="traceCount" role="status"></span></div>
+ <p>A seta liga quem envia a quem recebe. Nas rotas, {p} é o protocolo. A busca e os filtros de meio e avaliação consultam todos os capítulos da jornada selecionada.</p>
+ <div class="row">
+ <input id="traceFind" type="search" aria-label="Buscar nas comunicações" placeholder="Buscar rota, fila, mensagem, sistema ou status…">
+ <select id="medium" aria-label="Filtrar meio"><option value="">Todos os meios</option><option>HTTP</option><option>SQS</option><option>FIX</option><option>SQL</option><option>Rotina</option><option>Interno</option></select>
+ <select id="signal" aria-label="Filtrar avaliação"><option value="">Todas as avaliações</option><option value="yes">Conforme</option><option value="maybe">A confirmar</option><option value="no">Divergência</option><option value="local">Interno</option></select>
+ <div class="tools"><button id="traceReset">Limpar</button><button id="traceToggle">Recolher tudo</button></div>
+ </div></div>
+ <details class="sample" id="sample"><summary><span class="mono">PRD · 29/12/2026</span> &nbsp; Pedido no destino observado · 14:00:26 → 18:00:34 BRT · abrir linha do tempo</summary>
+ <div class="inside">
+ <div class="timeline">
+ <p><code>14:00:26 BRT / 17:00:26 UTC</code>Na função startPortabilityIncoming, nós recebemos o protocolo da B3. O registro POST_START_TRANSACTION mostra HTTP 200.</p>
+ <p><code>14:00:27 BRT / 17:00:27 UTC</code>No Orquestrador, nós iniciamos o registro dos ativos em 4, Em análise. O evento criando_portabilidade_entrada ainda não confirma a transferência.</p>
+ <p><code>18:00:33–34 BRT / 21:00:33–34 UTC</code>Na função webhookStatusDestination, nós processamos o retorno do mesmo protocolo. O registro não mostra se o investidor autorizou a transferência.</p>
+ </div>
+ <p><span class="tag verdict maybe">? O que falta saber</span> No banco do Orquestrador, o campo AuthorizedIndicator de [dbo].[PortabilityRequests] registra a decisão. Se for positiva, nós esperamos uma mensagem por ativo no GiM até o próximo dia útil. O intervalo de quatro horas, sozinho, não comprova expiração.</p>
+ <div class="sources">CloudWatch PRD · 14:00–19:25 BRT · 50 registros pelo protocolo em Orquestrador, webhook e RV. Nenhum no delivery nessa busca. Kibana · log-service*, Toro.iMercado.Gateway, mesmo intervalo e protocolo: 0 correspondências. Um log sem essa chave pode não aparecer. Sem consulta ao banco, ao arquivo FIX ou à interface do app. Roteiro 1.6 pp. 12–13, 47, 59–60.</div>
+ </div></details>
+ <div class="travel"><aside id="rail" class="rail" aria-label="Ir para uma fase"></aside><div id="journey"></div></div>
+ <div id="pager" class="pager"></div>
+ </section>
+</main>
+<script src="../js/navegacao.js"></script>
+<script src="../js/comum.js"></script>
+<script src="../js/filtros.js"></script>
+<script src="dados/contratos.js"></script>
+<script src="../js/capitulos.js"></script>
+<script src="../js/fluxo.js"></script>
+</body>
+</html>

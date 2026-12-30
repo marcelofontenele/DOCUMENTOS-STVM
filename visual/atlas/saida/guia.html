@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia e fontes · STVM de saída</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<body data-page="guia" data-area="saida">
+<main>
+ <section class="sheet">
+ <h2>Quem entrega não é necessariamente quem inicia</h2>
+ <p>STVM é a Solicitação de Transferência de Valores Mobiliários. Na saída, nós somos a custodiante de origem (cedente): os ativos estão sob nossa guarda. A cessionária é a instituição de destino. O investidor pode iniciar o pedido em qualquer uma delas ou na Área do Investidor da B3. O escriturador mantém o registro de titularidade; regras exclusivas de OTA não se aplicam automaticamente à STVM.</p>
+ <p>Comece no Painel Geral do Extranet. O protocolo identifica o pedido. O CommonID identifica um item da comunicação oficial. A CBLC identifica a conta do investidor no contexto de listados. Não a confunda com o código Sincad da instituição ou com a conta CETIP no balcão.</p>
+ </section>
+ <details open><summary>Quem acompanha cada etapa?</summary><div class="inside">
+ <p>O Orquestrador mantém pedidos e itens. Risco e backoffice analisam as operações no Extranet. O GiM é a ponte do iMercado com a B3. Para listados, investigue Renda Variável e Depositária; para balcão, o NoMe e a API B3 Transfer; para fundos, o Funds Core. A atribuição de cada ação depende do caminho comprovado, não do nome da equipe.</p>
+ <p>Liquidação é a movimentação do ativo. Efetivação é a concretização da transferência; conciliação compara o estado local com o externo. Nenhuma dessas etapas se comprova apenas com uma mensagem publicada.</p>
+ <p>Webhook é uma chamada recebida quando ocorre um evento. FIX é o protocolo de comunicação usado pelo gateway. Uma fila SQS guarda trabalho para um consumidor (worker). Se o processamento falha repetidamente, uma fila de falhas (DLQ) pode receber a mensagem. Use o identificador da mensagem para distinguir tentativas do mesmo envio.</p>
+ </div></details>
+ <details><summary>Status do pedido e do ativo</summary><div class="inside" id="states"></div></details>
+ <details><summary>O que muda o estado da saída?</summary><div class="inside">
+ <p><b>Convite externo → 1.</b> A confirmação cria o pedido aguardando o investidor. O cliente autoriza e nós gravamos 4; se rejeitar com sucesso nesse fluxo, gravamos 8. Não atribua 9 apenas porque a ação se chama rejeitar. A falha assíncrona de status pode usar 9 ou 7 em outro fluxo; a participação de 9 na saída investigada não foi demonstrada.</p>
+ <p><b>Pedido local → 4.</b> A criação pelo canal da Toro já entra em análise. A mensagem oficial pode criar um pedido ausente ou vincular o item. Não interprete um ativo em 5 como aprovação pelo Risco. Os estados 2 e 3 também participam da seleção por prazo; não são degraus obrigatórios entre 1 e 4. A exibição de contraparte não prova transição para 10.</p>
+ <p><b>4 → 5.</b> Aprovar ou revisar prepara o processamento. A gravação pode ocorrer depois do envio dos eventos na importação. Se a RF for consumida antes do 5, confira a guarda de aprovação e o próximo disparo. Na parcial, um item fechado não elimina os demais.</p>
+ <p><b>5 → 12 → 6 ou 5 → 6.</b> No resultado do módulo pode faltar efetivação operacional. A confirmação da Depositária e a conciliação de saída têm verificações próprias. Confira a guarda da 0004 antes de concluir pelo painel. Nunca use 6 isoladamente para provar o lançamento financeiro.</p>
+ <p><b>7, 8 e 11.</b> Recusa, cancelamento e confirmação de recusa não são equivalentes. O gateway pode devolver a recusa integral a 11 para nova tentativa ou confirmar 7. Se chegar 0004 para pedido em 7 ou 8, confira o horário da liquidação externa antes de afirmar perda ou reversão.</p>
+ <div class="sources"><a href="fluxo.html?parte=desfecho">Transições, guardas e responsáveis</a> · <a href="diagnostico.html#tardio">Investigar divergência</a> · status-webhook.use-case.ts:112–129 · portability.type.ts:1–46</div>
+ </div></details>
+ <details><summary>Mensagens e códigos</summary><div class="inside">
+ <p>sese.037 comunica solicitação e estados por ativo. 0008 informa recebimento; 0001, processamento; 0004, conclusão; 0006, recusa. Na total, 0016 e 0017 distinguem aceite e rejeição. sese.020 pede cancelamento, sese.027 responde. tsmt.016 sinaliza erro, não liquidação. Confira a direção da mensagem e o item antes de concluir sobre o pedido.</p>
+ <p>Na aba 65, A5:B20, 0002 e 0003 são lançamentos na origem e no destino; 0005 é falha; 0009 é erro; 0010 e 0011 são validações pela origem e pelo destino. 0012–0014 tratam de escriturador e dados cadastrais, não de uma fase universal da STVM. 0015 é a solicitação de cancelamento. Não há 0007 nessa faixa. Motivos de recusa têm lista própria (aba 76).</p>
+ <p>Na total, confira no SUPL.sese.037 o campo 2.9 TotalPortabilityIndicator. O destino comunica 0016 ou 0017 à origem no campo 4.6.1.1.1 da 037 (Roteiro 1.6, p. 17). A 0016 não prova liquidação. Confira também categoria, taxa e spread no suplemento. Não transforme um campo permitido no XSD em autorização de negócio.</p>
+ <p>Na saída, STVM_ORIGEM corresponde a TransferType.Outgoing (0); na entrada, STVM_DESTINO a Incoming (1). DELI indica entrega, RECE recebimento. IntegrationChannel distingue LEGACY, IMERCADO e NOME. No webhook, tipo 1 é listados na B3, 2 é balcão na B3 e 3 é destino. O tipo 4 do roteiro identifica início na origem, não se aplica ao duplo comando. No POST local, porém, a criação grava 1 com listados, opções, proventos ou estruturados e 2 sem eles. Não deduza iniciador pelo número salvo.</p>
+ <p>GiM: confira HeaderId da mensagem, RelatedTo da resposta, TxId da transação, CommonID do ativo e identificador da sessão FIX. O POST com JSON antecede o XML. A sessão 30 atende iMercado e a 70, a Depositária de listados. O HTTP 204 e Accepted by session são sinais técnicos, não prova de aceite da B3.</p>
+ <p>Encontramos /api/sese020, 023, 024, 025, 027 e 037 no controlador do GiM. A 020 de saída é bloqueada no serviço de fila; 025 é confirmação recebida. Não encontramos /api/bvmf800 no GiM analisado, embora exista no proxy. Na RF listada de saída quem aprova com BVMF.800 é o destino, não nós. Não atribua a lacuna à nossa ordem de saída.</p>
+ <div class="sources">transfer-notification-037.entity.ts:87–89 · start-portability.service.ts:421–423, 668–682 · MessageController.cs:223–268 · FixService.cs:384 · imercado.proxy.ts:398 · <a href="../../../fluxo/03-contratos-b3.md">Contratos do GiM</a> · <a href="../../../../Toro.STVM.Orquestrador/docs/fontes-oficiais/imercado/listas-externas/ExternalCodeLists_iMERCADO - RCVM 210.xlsx">Planilha original · 65 A5:B20</a></div>
+ </div></details>
+ <details><summary>Prazos e próximas janelas</summary><div class="inside">
+ <p>Não confunda as quatro horas de autorização, a resposta operacional pelo DueDate e o SLA de efetivação. A matriz implementada, em dias úteis (original / limite estendido), usa 2/4 para depósito centralizado e derivativos de bolsa, 5/10 para derivativos de balcão com CCP e demais valores, 2/4 para COE, LIG e LF com enquadramento de terceiro não emissor, e 9/18 para cotas. Confira as etapas dos fundos e regras especiais. CDB, LCI, LCA e ativos não classificados não recebem prazo por analogia. Extensão não é automática.</p>
+ <p>Esses números descrevem portability-sla-matrix.ts:25–94, não uma validação jurídica independente: a cópia local não contém a resolução integral. O Ofício 180/2024-PRE, p. 2, e o Roteiro 1.6, p. 16, tratam da extensão. Confirme comunicação ao investidor e atualização via 037. A implementação completa da extensão está a confirmar.</p>
+ <p>EventBridge em UTC: às horas 10–22, minuto 00 para vencimento, 15 para conciliação, 30 para liberação. Subtraia três horas para Brasília. Nos jobs B3 Transfer, confira calendário de feriados e flags de agendamento antes de esperar avanço. A sincronização B3i (minuto 10, 21–23 e 00–02 UTC) está desligada no arquivo PRD, não necessariamente na versão implantada.</p>
+ <p>Funds Core: RTM às horas 10–22 UTC nos minutos 00 e 30 de segunda a sexta; retentativa de aviso a cada 10 minutos se habilitada. No legado, a janela 02:30 UTC de segunda a sábado corresponde a 23:30 BRT de domingo a sexta. A agenda não assegura a execução nem reprocessa automaticamente uma DLQ.</p>
+ <div class="sources"><a href="fluxo.html?parte=rotinas">Investigar rotinas</a> · reconcile-expiring-portabilities-handler.ts:316–339 · <a href="../../../../Toro.STVM.Orquestrador/docs/fontes-oficiais-md/regulatorio/comunicados/OC 180-2024 PRE - Adaptacoes a RCVM 210.md#p-2">Ofício 180/2024-PRE</a></div>
+ </div></details>
+ <details id="basis"><summary>Fontes, versões e limites</summary><div class="inside">
+ <p><b>Conferência nos dois sentidos.</b> Partimos do Roteiro 1.6 e da lista externa para verificar o significado da 0004 e o ponto do envio no código. Depois partimos dos XMLs DELI e retornos por CommonID: o fundo recusado contradiz o sucesso anterior; o listado teve revisão posterior. Como contraprova, na RF encontramos espera seguida de finalização antes do envio de sucesso. Os três casos não permitem inferir a frequência do problema.</p>
+ <p><b>Fronteiras.</b> Não identificamos a interface efetiva do app, o consumidor final do bloqueio no checkout de PosRisk, o produtor de todos os ACKs ou a baixa financeira de cada produto. O canal manual de importação do NoMe estudado é de entrada. Não encontramos evidência suficiente para prometer abertura de uma saída por esse atalho. Em produção distinguimos envio, processamento, guarda interna e prova externa.</p>
+ <p>Referências de 30/12/2026. Cada linha traz origin/master, HEAD local, commits locais / remotos exclusivos e arquivos com alteração no checkout. A referência de código é origin/master, não prova de implantação. A lista inclui dependências candidatas, não necessariamente participantes.</p>
+ <ul>
+ <li>Orquestrador · 6986d0e1 / 7cdf669f · 5/0 · 2 arquivos</li>
+ <li>ExtranetClient · fb7a0b86a / e7b35cae3 · 0/19 · 1 arquivo</li>
+ <li>Renda Variável · 8d9494c · 0/0 · 1 arquivo</li>
+ <li>StvmIntegration · b877a08 · 0/0 · sem alteração</li>
+ <li>GiM · b9a3b7c / 60ab1a5 · 2/0 · 1 arquivo</li>
+ <li>Funds Core · 6e953178 / 9cec7d08 · 0/83 · 1 arquivo</li>
+ <li>BUS.PosRisk · e78780e6a · 0/0 · 1 arquivo</li>
+ <li>Toro.STVM · 0787c58 · 0/0 · sem alteração</li>
+ <li>BUS.VirtualFinance · b079a815 / e2a999b0 · 2/7 · sem alteração</li>
+ <li>BUS.User · e1372b2d / 84566ffb · 0/49 · sem alteração</li>
+ <li>BUS.SafeKeeping · df19ed1 / f72fc69 · 14/0 · 7 arquivos</li>
+ </ul>
+ <p>Um único hash indica HEAD igual à referência. Os arquivos citados sem projeto são do Orquestrador. Abra a versão indicada com git show. Os links oficiais dependem da cópia local ao lado do mapa. Confira o original em caso de dúvida.</p>
+ <div class="sources" id="docs"></div>
+ </div></details>
+</main>
+<script src="../js/navegacao.js"></script>
+<script src="../js/comum.js"></script>
+<script src="../js/guia.js"></script>
+</body></html>

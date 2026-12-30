@@ -1,0 +1,98 @@
+{
+    "descricao":  "Último commit de cada repositório já refletido no mapa (FLUXO.md + fluxo/*.md). Lido e atualizado pela skill stvm-delta (scripts/delta.ps1). integrationPaths: caminhos que, se mudarem, podem alterar integração entre as aplicações.",
+    "repos":  [
+                  {
+                      "name":  "Toro.STVM.Orquestrador",
+                      "path":  "C:\\Repositorio\\Toro.STVM.Orquestrador",
+                      "branch":  "master",
+                      "lastMappedCommit":  "6986d0e11c56dd048ac7d25081b8aaec3d80cb74",
+                      "mappedAt":  "2026-12-30",
+                      "integrationPaths":  [
+                                               "serverless.yml",
+                                               "serverless-webhook.yml",
+                                               "serverless/",
+                                               "stages/",
+                                               "src/handlers/",
+                                               "src/infrastructure/proxies/",
+                                               "src/infrastructure/sqs/",
+                                               "src/infrastructure/services/",
+                                               "src/business/contracts/",
+                                               "src/business/events/",
+                                               "src/business/dto/imercado/",
+                                               "src/business/entities/imercado/",
+                                               "SQL/Procedures/"
+                                           ]
+                  },
+                  {
+                      "name":  "ExtranetClient",
+                      "path":  "C:\\Repositorio\\ExtranetClient",
+                      "branch":  "master",
+                      "lastMappedCommit":  "fb7a0b86a95fdf673e4c418b63b330719d09ee78",
+                      "mappedAt":  "2026-12-30",
+                      "integrationPaths":  [
+                                               "src/app/stvm/services/",
+                                               "src/app/stvm/interfaces/",
+                                               "src/app/stvm/stvm.routing.module.ts",
+                                               "src/app/stvm/stvm.module.ts",
+                                               "src/environments/",
+                                               "src/shared/services/http/providers/"
+                                           ]
+                  },
+                  {
+                      "name":  "Toro.STVM.RendaVariavel",
+                      "path":  "C:\\Repositorio\\Toro.STVM.RendaVariavel",
+                      "branch":  "master",
+                      "lastMappedCommit":  "8d9494c57ed8ea76aff570d8f94717346fc70d78",
+                      "mappedAt":  "2026-12-10",
+                      "integrationPaths":  [
+                                               "serverless.yml",
+                                               "stages/",
+                                               "src/handlers/",
+                                               "src/infrastructure/proxies/",
+                                               "src/business/entities/orchestrator-message.entity.ts",
+                                               "src/business/entities/operation-orchestrator.entity.ts",
+                                               "src/business/events/",
+                                               "src/business/interfaces/infrastructure/proxies/",
+                                               "assets/database/procedures/"
+                                           ]
+                  },
+                  {
+                      "name":  "Toro.StvmIntegration",
+                      "path":  "C:\\Repositorio\\Toro.StvmIntegration",
+                      "branch":  "master",
+                      "lastMappedCommit":  "b877a0821b744183e481afdc8b8e11ee537b1410",
+                      "mappedAt":  "2026-12-30",
+                      "integrationPaths":  [
+                                               "serverless.yml",
+                                               "serverless/",
+                                               "openapi.yml",
+                                               "src/handlers/",
+                                               "src/services/",
+                                               "src/modules/b3-transfer/",
+                                               "src/modules/stvm/",
+                                               "src/modules/operations/",
+                                               "src/modules/pre-operations/",
+                                               "src/modules/virtual-rf/",
+                                               "migrations/"
+                                           ]
+                  },
+                  {
+                      "name":  "Toro.iMercado.Gateway",
+                      "path":  "C:\\Repositorio\\Toro.iMercado.Gateway",
+                      "branch":  "master",
+                      "lastMappedCommit":  "b9a3b7c69ca5db84786f3c15046f6ffc70771187",
+                      "mappedAt":  "2026-12-10",
+                      "integrationPaths":  [
+                                               "serverless-iac.yml",
+                                               "build/",
+                                               "src/Toro.iMercado.Gateway.WebApi/Controllers/",
+                                               "src/Toro.iMercado.Gateway.WebApi/BackgroudServices/",
+                                               "src/Toro.iMercado.Gateway.WebApi/appsettings.Release.json",
+                                               "src/Toro.iMercado.Gateway.Fix/",
+                                               "src/Toro.iMercado.Messaging/Models/",
+                                               "src/Toro.iMercado.Messaging/Infrastructure/",
+                                               "src/Toro.iMercado.MessageDispatcher/"
+                                           ]
+                  }
+              ]
+}

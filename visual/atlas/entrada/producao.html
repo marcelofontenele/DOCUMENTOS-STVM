@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produção · STVM de entrada</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<body data-page="producao">
+<main>
+ <section id="prd">
+ <div class="board">
+ <div class="legend"><b class="mono">CLOUDWATCH + KIBANA · PRODUÇÃO</b><span>30/12/2026 · até 10:40 · Brasília</span></div>
+ <h2>Fundos: nós anunciamos a conclusão antes de validar os itens</h2>
+ <p>Em duas entradas, nós enviamos a mensagem <b>0004</b>, que significa “Transferido e finalizado com sucesso”. Logo depois, o Orquestrador identificou que nenhum dos oito itens tinha CNPJ de fundo válido para envio ao Funds Core.</p>
+ <div class="incident">
+ <article><div class="label">Caso A · 5 de 5 itens inválidos</div><h3>Aprovação por planilha</h3>
+ <p><code>09:24:32</code><span>Na função importOperations, nós iniciamos a aprovação e enviamos a 0001, “em processamento”.</span></p>
+ <p><code>09:24:33</code><span>O GiM respondeu HTTP 204 à 0004. A sessão FIX local aceitou a mensagem. Nós também colocamos o evento com cinco ativos na fila do Orquestrador.</span></p>
+ <p><code>09:24:35</code><span>Dois segundos depois, na preparação do envio ao Funds Core, nós identificamos a falha nos cinco itens.</span></p>
+ <a class="launch" href="index.html?caso=plano">Ver caso A no diagrama ↗</a></article>
+ <article><div class="label">Caso B · 3 de 3 itens inválidos</div><h3>Aprovação no recebimento do iMercado</h3>
+ <p><code>09:59:12</code><span>A aprovação passou pelo imercado-delivery-worker. Nós enviamos a 0001 e publicamos o evento de Fundos com três ativos.</span></p>
+ <p><code>09:59:12</code><span>No mesmo segundo, o GiM respondeu HTTP 204 à 0004 e a sessão FIX local aceitou a mensagem.</span></p>
+ <p><code>09:59:13</code><span>Um segundo depois, o applicationEventsWorker registrou a falha nos três itens. O problema não se limitou à importação de planilhas.</span></p>
+ <a class="launch" href="index.html?caso=entrega">Ver caso B no diagrama ↗</a></article>
+ </div>
+ <p class="proof"><b>Até onde vai a prova?</b> Em cada pedido, o CommonID da 0004 correspondia a um dos itens inválidos. Confirmamos duas mensagens de conclusão, não oito. O aceite da sessão FIX local não comprova aceite da B3, transferência de cotas ou conclusão do protocolo.</p>
+ </div>
+ <div class="clue"><b>Onde o envio parou</b><span>Os oito itens tinham CommonID. Sem fundos válidos, o código interrompe o envio antes do POST /stvm-in/orchestrator. Não foi uma recusa do Funds Core.</span><a class="action strong" href="fluxo.html?parte=produtos&amp;origem=both&amp;produto=fundos">Ver validação dos fundos ↗</a></div>
+ <article class="sheet">
+ <div class="row"><h2>Renda fixa · 4 aceites em 11 protocolos acompanhados</h2><a class="action strong" href="fluxo.html?parte=conciliacao&amp;origem=both&amp;produto=rf">Ver conciliação ↗</a></div>
+ <p>Entre 29/12 às 19:25 e 30/12 às 09:40, nós identificamos 11 pedidos com buscas sem resultado. Dois avançaram para 12. Dos nove ainda sem aceite às 09:40, mais dois foram acatados até 10:40. <b>Restaram sete sem aceite observado</b>, não necessariamente sete falhas.</p>
+ <div class="timeline">
+ <p><code>08:06:57 → 08:17:32</code>Primeiro aceite. Após 10 min 35 s, nós registramos 12, Aguardando efetivação.</p>
+ <p><code>08:07:18 → 08:17:20</code>Segundo aceite. Após 10 min 02 s, nós registramos 12. Ainda não é a conclusão em 6.</p>
+ <p><code>10:20:48 e 10:35:49</code>Terceiro e quarto aceites. Não vimos a passagem para 12 até 10:40. Ambos ocorreram após a rodada das 10:15. A próxima conciliação horária estava prevista para 11:15.</p>
+ </div>
+ <p>Entre 09:40 e 10:40, nós vimos 38 consultas por CommonID nesses nove pedidos, 34 delas com lista vazia depois dos filtros do serviço. Uma lista vazia não comprova que a corretora de origem deixou de lançar a operação no NoMe.</p>
+ </article>
+ <details open><summary>Outros sinais · cancelamento, NoMe e indisponibilidade</summary><div class="inside">
+ <p><b>07:14:29 e 07:14:30</b> · dois CommonIDs distintos de uma entrada tiveram SESE_020_ITEM_CANCELLED. Às 07:14:33 houve PORTABILITY_CANCELLED_BY_MODULE_COMPLETED. Não implica cancelamento integral.</p><br>
+ <p><b>NoMe manual</b> · Até 09:40, nós vimos 128 eventos de requisição não encontrada em 42 protocolos. De 09:40 a 10:40, foram mais 42 eventos em 42 protocolos. São tentativas de consulta, não prova de perda das requisições.</p><br>
+ <p><b>Conciliação geral</b> · Até 09:40, nós encontramos 24 falhas por tempo esgotado e 24 adiamentos, cada grupo em 21 protocolos. Os grupos podem se sobrepor e incluem saídas. Entre 09:40 e 10:40 não encontramos novos eventos B3_TRANSFER_STATUS_RECONCILIATION_FAILED.</p>
+ </div></details>
+ <details><summary>Como ligamos as mensagens do Orquestrador aos registros do GiM</summary><div class="inside">
+ <p>No CloudWatch, nós partimos de FUNDS_DISPATCH_INVALID_ASSETS em applicationEventsWorker. Pelo protocolo, voltamos à aprovação e ao gatewayIMercadoWorker. Para cada 0004, o messageId ligou o envio à resposta HTTP 204. O CommonID da mensagem estava entre os itens com falha de validação.</p><br>
+ <p>No Kibana, em Toro.iMercado.Gateway, nós ligamos o MessageId do POST /api/sese037 ao registro “Accepted by session” pelo RequestId. Nos dois casos, o ClOrdId da sessão FIX coincidiu com o identificador da mensagem. A interrupção antes do POST ao Funds Core é uma conclusão da leitura do código, não uma captura de rede.</p><br>
+ <p>Para RF, nós agrupamos por payload.protocolNumber. Na primeira janela houve 135 consultas por CommonID e 131 registros NOT_FOUND. A segunda janela acompanha os mesmos nove pedidos ainda sem aceite. Não somamos tentativas como se fossem novos pedidos.</p>
+ <div class="sources">approve-backoffice.use-case.ts:314–333, 475–489 · imercado.proxy.ts:53–95 · process-portability-approved-event.use-case.ts:221–260, 447–466, 605–642 · Lista externa RCVM 210, aba 65 A8:B8. Sem XML FIX, consulta de saldo ou leitura do banco PRD.</div>
+ </div></details>
+ <details><summary>Histórico · 29/12 · 00:00–19:25 BRT · RF e Kibana</summary><div class="inside">
+ <div class="board">
+ <div class="legend"><b class="mono">CLOUDWATCH / 29 DEZ 2026</b><span>00:00 → 19:25 · Brasília</span></div>
+ <h2>14 protocolos tiveram ao menos uma busca sem resultado</h2>
+ <p>Foram 437 eventos de RF de entrada com <code>B3_TRANSFER_INCOMING_ACCEPTANCE_NOT_FOUND</code>. Cada segmento abaixo vale um protocolo, não uma tentativa. É um recorte de quem encontrou essa condição, não de todas as entradas do dia.</p>
+ <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="cols">
+ <div><b class="metric">03</b><h3>Avançaram para 12</h3><p>O lançamento apareceu, houve aceite e o Orquestrador registrou Aguardando efetivação. Não é prova de conclusão em 6.</p></div>
+ <div><b class="metric" style="color:#ffc486">09</b><h3>Sem código de requisição</h3><p>Última ação por protocolo: conciliação sem operationRequestCode. Nos 352 registros de busca desses nove, o Orquestrador registrou lista de requisições vazia.</p></div>
+ <div><b class="metric" style="color:#ffac9d">01 + 01</b><h3>Outros dois percursos</h3><p>Um termina no recorte com falha de conciliação. Outro teve recusa de item e depois nenhuma liberação pendente. Isso não prova recusa integral.</p></div>
+ </div></div>
+ <article class="sheet"><div class="row"><h2>Mesma espera, desfechos diferentes</h2><a class="action strong" href="fluxo.html?parte=conciliacao&amp;origem=both&amp;produto=rf">Ver etapa de RF ↗</a></div>
+ <div class="cols"><div><h3>A · O lançamento apareceu</h3><div class="timeline">
+ <p><code>07:07:04</code>Primeiro sinal de espera no recorte. No período todo: 20 eventos NOT_FOUND e 5 de indisponibilidade, inclusive com avanço posterior no fluxo.</p>
+ <p><code>12:50:54</code>Acatar retornou ACCEPTED.</p><p><code>12:50:55</code>Autoaprovação registrada.</p><p><code>13:16:55</code>Passagem para 12. Próxima verificação: Virtual Open.</p></div></div>
+ <div><h3>B · Aprovação adiada</h3><div class="timeline">
+ <p><code>12:07:53</code>Primeiro sinal entre as ações selecionadas. Houve espera por itens e 29 buscas sem resultado.</p>
+ <p><code>34 vezes</code>Autoaprovação adiada com ERR021 no mesmo protocolo. Não são 34 STVMs.</p>
+ <p><code>19:23:39</code>Nova busca sem resultado; a conciliação registra falta do código. Sem aceite observado até o corte.</p></div></div>
+ <div><h3>C · Como entender a diferença</h3><p>Nos três pedidos que avançaram, nós encontramos uma requisição. Nos outros 11, os 378 registros mostraram listas vazias depois dos filtros do serviço.</p><p>No NoMe, nós relacionamos o CommonID, a conta de destino e o código da requisição. NOT_FOUND também pode aparecer depois do aceite: um título já finalizado não aparece entre os pendentes.</p></div></div>
+ </article>
+ <details><summary>Como foi medido · CloudWatch e Kibana</summary><div class="inside">
+ <p>CloudWatch Logs Insights · prefixos /aws/lambda/toro-stvm-orquestrador-prd e /aws/lambda/toro-stvm-rendavariavel-prd. Agrupamento por payload.protocolNumber exato, sem juntar sufixos. Para os 14, comparamos o último horário por payload.data.action no mesmo protocolo e os eventos de aceite e efetivação. Não cobre eventos sem esse campo, fora da janela ou com outra chave. Sem consulta ao banco.</p><br>
+ <p>Na amostra, 443 eventos B3_TRANSFER_INCOMING_LOOKUP_BY_COMMON_ID: 378 nos 11 sem aceite e 65 nos 3 com aceite. A lista vazia foi conferida pelo literal <code>"requisitions":[]</code>. Em separado, dos 52 eventos B3_TRANSFER_STATUS_RECONCILIATION_FAILED nesses 14 protocolos, todos marcados como transitórios, 50 continham “timeout” no motivo. Não atribuímos os 52 eventos a um único protocolo.</p><br>
+ <p>Outros sinais na janela, sem somar populações: 41 B3_TRANSFER_INCOMING_UNAVAILABLE em 9 protocolos, 38 INCOMING_AUTO_APPROVAL_DEFERRED com ERR021 em 4 e 7 INCOMING_AUTO_APPROVAL_WAITING_ITEMS em 5. Uma tentativa pode gerar mais de uma ação.</p><br>
+ <p>Kibana · log-service*, service Toro.iMercado.Gateway, mesma janela, todas as direções. As buscas por “FIX In” e “Mensagem enviada com sucesso” retornaram 1.829 e 1.491 registros; 1.464 destes também correspondem a “sese037”. A busca por “bvmf800” não retornou registros. São buscas textuais independentes, não um saldo de mensagens nem confirmação de aceite pela B3. Não houve pareamento FIX por protocolo.</p>
+ </div></details>
+ </div></details>
+ </section>
+</main>
+<script src="../js/navegacao.js"></script>
+
+</body>
+</html>

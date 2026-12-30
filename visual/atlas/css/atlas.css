@@ -1,0 +1,52 @@
+body{min-height:100vh;background-repeat:no-repeat}
+.home,nav a,.action,.areas a,.index a,.launch,.quick a{text-decoration:none;color:var(--ink)}
+nav,.areas,.quick{display:flex;gap:6px;flex-wrap:wrap}
+nav{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.areas a,.quick a,.index a{font-weight:600;padding:9px 14px;border-radius:8px;font-size:14px}
+.areas a[aria-current],.areas a:hover{background:#d4e8df;color:#075548}
+.action.strong{color:white}
+.index a:hover,nav a:hover{background:#dae6e1}
+.portals{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin-top:12px}
+.portals>section{margin:0;padding:clamp(20px,3vw,52px);border-radius:22px}
+.portals h2{margin:34px 0 12px}
+.launch{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:white;
+ margin-top:32px;padding:14px 20px;border-radius:10px;font-weight:600;gap:10px}
+.board .launch{background:var(--mint);color:var(--ink);max-width:520px}
+.launch:hover{filter:brightness(.94)}
+.quick{margin:20px 0 0;gap:8px}
+.quick a{color:#d8edf4;border:1px solid #496374}
+.quick a:hover{background:#254858}
+#filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#filters select{min-width:0;max-width:100%}
+#filters .action{margin-left:auto;border:1px solid #92aaa6}
+#chapters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}
+#chapters button{border:1px solid #bbd1cb;padding:7px 12px;font-size:13px}
+#chapters button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:14px}
+.pager button{border:1px solid var(--line);background:white}
+.pager button:hover{background:#d4e8df}
+.pager button:last-child{margin-left:auto}
+.sources,.inside,.cols>div,#detail{overflow-wrap:anywhere}
+body[data-area=saida] .sheet,body[data-area=saida] .incident article{overflow-wrap:anywhere}
+body[data-area=saida] .inside>p+p,body[data-area=saida] .sheet>p+p{margin-top:12px}
+body[data-area=saida] .hop h3{margin-bottom:8px}
+body[data-area=saida] .incident article>div:not(.label){margin-top:12px}
+body[data-area=saida] .incident p:last-of-type code{color:var(--mint)}
+.related{margin-top:14px;font-weight:600;font-size:14px}
+.map-link{font-size:13px;margin-left:12px;font-weight:600}
+#results details{scroll-margin:14px}
+@media(min-width:921px){#results .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[data-page=b3] #results .cols>div:first-child{border-color:var(--signal)}
+@media(max-width:850px){
+ .portals{grid-template-columns:1fr}
+ nav a{flex:1;text-align:center;white-space:nowrap}
+ #filters .action{margin-left:0}
+}
+@media(max-width:540px){
+ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav a{padding:9px 4px}
+ #filters select{flex:1 1 150px;font-size:13px;padding:9px 5px}
+ #filters .action{width:100%;text-align:center}
+ header{gap:8px}.areas a{padding:6px 10px}
+}
+@media print{nav,.areas,#filters,.pager,#chapters{display:none}#prd .board{display:block}}

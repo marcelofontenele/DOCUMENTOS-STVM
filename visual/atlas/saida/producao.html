@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produção · STVM de saída</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<body data-page="producao" data-area="saida">
+<main>
+ <section id="prd">
+  <div class="board">
+   <div class="legend"><b class="mono">CLOUDWATCH + KIBANA · SAÍDA</b><span>28–30/12/2026 · Brasília</span></div>
+   <h2>O sucesso foi comunicado antes do resultado</h2>
+   <p>Em duas saídas parciais por planilha, nós encontramos a 0004 no envio FIX antes do retorno do módulo para o mesmo CommonID. Na lista oficial, 0004 significa “Transferido e finalizado com sucesso”. Os desfechos foram diferentes.</p>
+   <div class="incident" id="incidents"></div>
+   <p class="proof">O GiM registrou o envio. Não comprovamos aceite final da B3, posição do investidor nem dano financeiro. Prioridade: conciliar o fundo rejeitado com a mensagem de sucesso e apurar as indicações de liquidação em pedidos encerrados.</p>
+  </div>
+  <div class="clue"><b>Por que a sequência importa?</b> Sem RF a despachar, a aprovação pode emitir 0004 antes dos eventos dos módulos. Com RF, encontramos um caminho diferente. <a class="action" href="b3.html#cedoSaida">Confrontar com a regra ↗</a></div>
+  <article class="sheet">
+   <h2>O que os registros demonstram</h2>
+   <p>CloudWatch · 28/12 00:00 a 30/12 16:08:35 BRT · consulta dirigida por eventos. Contagens por protocolo dentro de cada grupo, sem somar grupos nem calcular taxa de sucesso.</p>
+   <div class="cols">
+    <div><h3>5 saídas finalizadas</h3><p>Cinco protocolos distintos com B3_TRANSFER_OUTGOING_FINALIZED na conciliação de RF. A consulta não cobre todos os caminhos para o estado 6.</p></div>
+    <div><h3>24 cancelamentos</h3><p>O job registrou Status atualizado por vencimento de saída sem autorização: 20 em 29/12 e 4 em 30/12. Não somamos o registro inicial à atualização.</p></div>
+    <div><h3>3 saídas com alerta</h3><p>18 CommonIDs distintos com 0004 em pedidos já encerrados: oito em uma saída recusada e cinco em cada uma de duas canceladas. Outros quatro protocolos eram de entrada e ficaram fora. A hora do aviso não prova a hora da movimentação.</p></div>
+   </div>
+  </article>
+  <div id="otherCases"></div>
+  <details><summary>Como reproduzir a análise e comparar casos</summary><div class="inside">
+   <p>No diagrama, selecione uma evidência e use “Comparar com…”. Para importar, escolha um JSON local anonimizado no mesmo painel. Só os elos registrados recebem sobreposição. A primeira diferença de cobertura ou estado não identifica automaticamente uma causa.</p>
+   <p>Consultas em 30/12/2026. No CloudWatch, a triagem por STVM_ORIGEM em 77 grupos (Orquestrador, webhook e RV) retornou 20.513 registros até 15:52:26, com 683 bases de protocolo candidatas após separar sufixos de item. O termo isolado não confirma direção. Na investigação de 12 candidatos com Funds Core e StvmIntegration incluídos, 5.406 registros em 126 grupos até 15:57:03. Selecionamos apenas casos com direção confirmada. Os recortes de alertas e expiração são consultas adicionais.</p>
+   <p>No Kibana, log-service*, serviço Toro.iMercado.Gateway, filtramos por protocolo. A, C e B tiveram respectivamente 4, 16 e 17 registros; em cada conjunto identificamos um único CommonID nos XMLs. Comparamos imercado-fix-envio e recebimento, DELI, categoria e horário com o mesmo item no CloudWatch. Em A, detalhamos também 106 registros entre 09:43:40 e 09:44:20. Os horários estão em Brasília, três horas atrás de UTC. As buscas se sobrepõem.</p>
+   <p>Não confirmamos o hash implantado, a execução completa de uma total ou mista, nem a abrangência dos casos em toda a produção. As versões do guia são de código. Não houve consulta ao banco, à B3 transacional ou aos extratos. Ausência de log não prova ausência de execução.</p>
+   <div class="sources"><a href="guia.html#basis">Versões e fontes</a> · <a href="index.html?caso=fundo">Comparar ou importar JSON ↗</a></div>
+  </div></details>
+ </section>
+</main>
+<script src="../js/navegacao.js"></script>
+<script src="../js/comum.js"></script>
+<script src="dados/referencias.js"></script>
+<script src="dados/producao.js"></script>
+</body></html>

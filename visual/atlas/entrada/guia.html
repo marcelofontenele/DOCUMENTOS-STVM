@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia e fontes · STVM de entrada</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<body data-page="guia">
+<main>
+ <details open class="glossary"><summary>Primeiro contato com a STVM? Como ler o fluxo e onde acompanhar um pedido</summary>
+ <div class="inside cols">
+ <div><h3>Quem faz o quê</h3>
+ <p><b>STVM</b> é a solicitação de transferência de valores mobiliários. A instituição de <b>origem</b> (cedente) entrega os ativos. A de <b>destino</b> (cessionária) recebe. Mesmo se o investidor iniciar o pedido na outra corretora, nesta página a Toro é o destino.</p>
+ <p>No <b>Orquestrador</b>, nós registramos o pedido e coordenamos os sistemas. No <b>Extranet</b>, nossa equipe de operações, o backoffice, acompanha e decide. RF é renda fixa; RV, renda variável. A CBLC identifica a conta do investidor.</p>
+ <p>A <b>B3i</b> recebe o pedido digital. Pelo <b>GiM</b>, nossa ponte com o iMercado, nós trocamos mensagens com a B3. Para renda fixa de balcão, nós usamos a <b>B3 Transfer</b> para consultar e confirmar operações no <b>NoMe</b>.</p></div>
+ <div><h3>Como as informações viajam</h3>
+ <p>Uma <b>API</b> permite que um sistema faça um pedido a outro. A rota é o endereço. GET consulta, POST envia uma solicitação e PUT ou PATCH alteram dados. <b>HTTP 202</b> significa que o pedido foi aceito para processamento, não que terminou.</p>
+ <p>Uma <b>fila SQS</b> guarda mensagens até que uma rotina automática, o <b>worker</b>, as leia. Em uma fila FIFO, a ordem é preservada dentro do grupo. A <b>DLQ</b> reúne mensagens que esgotaram as tentativas. Algumas falhas de negócio param antes disso.</p>
+ <p>Um <b>webhook</b> é uma rota para receber uma resposta mais tarde. <b>FIX</b> é o canal de comunicação usado pelo GiM; <b>XML</b> é o formato do conteúdo. Uma mensagem <b>sese.037</b> pode trazer um pedido ou uma atualização de um ativo.</p></div>
+ <div><h3>Por onde começar</h3>
+ <p><b>1 · Extranet → STVM → Painel Geral → Todas.</b> Nós abrimos o protocolo, identificamos o produto e lemos o motivo no detalhe do ativo. O número do status do pedido não tem o mesmo significado que o do ativo.</p>
+ <p><b>2 · AWS → CloudWatch → Logs Insights.</b> Com acesso autorizado, nós selecionamos o horário da tentativa e o grupo da função indicada em “Onde acompanhar”. Em produção, o grupo do Orquestrador começa por <code>/aws/lambda/toro-stvm-orquestrador-prd-</code>. Nós filtramos pelo protocolo; antes de ele existir, usamos o horário e o requestId, que identifica a execução.</p>
+ <p><b>3 · Kibana → Discover → log-service*.</b> Para o GiM, nós filtramos pelo serviço <code>Toro.iMercado.Gateway</code>. O <b>messageId</b> identifica uma mensagem, e o <b>correlationId</b> ajuda a ligar os registros de uma mesma ação. Se faltar acesso ao banco ou ao FIX, a equipe responsável pode confirmar a etapa.</p></div>
+ </div></details>
+ <details><summary>Status internos · protocolo e ativo usam números diferentes</summary><div class="inside" id="states"></div></details>
+ <details><summary>Mensagens · quem envia e quem recebe</summary><div class="inside" id="messages"></div></details>
+ <details id="basis"><summary>Fontes, versões e limites da análise</summary><div class="inside">
+ <p>Base: referências locais origin/master. Os casos com horário vêm de logs; os demais elos descrevem o código ou a obrigação da B3. Nenhum botão chama APIs de produção. Não há consulta em tempo real, leitura de banco ou verificação independente dos binários implantados.</p>
+ <div class="sources">Orquestrador v2.38.0 · 6986d0e1 (merge em 30/12, release informada como implantada em 29/12). Extranet fb7a0b86a · RV 8d9494c · GiM b9a3b7c · Funds 6e953178 · StvmIntegration b877a08. GiM sem fetch recente. A branch de trabalho 7cdf669f tem uma consulta SQL em lote do Virtual Open que não está na master. Em stages/prd.stage.yml:47–49, autoaprovação habilitada e sincronização B3i desabilitada com dry-run.</div>
+ <div class="sources" id="docs"></div>
+ <p>Aqui nós descrevemos a entrada digital iniciada em uma corretora e a entrada manual pelo NoMe. Não incluímos pedidos pela Área do Investidor (1/2), saída, OTA ou uma auditoria de todos os campos XML. Em caso de dúvida sobre uma regra, vale o documento original da B3. As filas, os números de status internos e a divisão de tarefas são da Toro.</p>
+ </div></details>
+</main>
+<script src="../js/navegacao.js"></script>
+<script src="../js/comum.js"></script>
+<script src="../js/guia.js"></script>
+</body>
+</html>

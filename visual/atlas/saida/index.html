@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diagrama · STVM de saída</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<link rel="stylesheet" href="../css/mapa.css">
+<body data-area="saida" data-page="index">
+<main>
+ <div id="workspace">
+ <div class="tools" id="filters">
+ <select id="route" aria-label="Iniciador"><option value="both">Todos os inícios</option><option value="origem">Na Toro</option><option value="destino">No destino</option><option value="b3">Área do Investidor</option></select>
+ <select id="product" aria-label="Produto em destaque"><option value="">Todos os produtos</option><option value="rf">RF de balcão</option><option value="rv">Listados / RV</option><option value="fundos">Fundos</option></select>
+ <a class="action" id="switchPage" href="fluxo.html">Ver comunicações ↗</a></div>
+ <div id="levels" role="group" aria-label="Profundidade do diagrama">
+  <button data-level="jornada" aria-pressed="true">01 · Jornada</button>
+  <button data-level="arquitetura" aria-pressed="false">02 · Arquitetura</button>
+  <button data-level="processamento" aria-pressed="false">03 · Processamento</button>
+ </div>
+ <div class="traffic" id="traffic">
+ <span class="yes">✓ Conforme no trecho</span><span class="maybe">? A confirmar / risco</span><span class="no">× Divergência no caminho</span>
+ <small>○ Interno · sem veredito B3</small></div>
+ <div id="overview">
+ <div class="board">
+ <div class="legend"><b class="mono" id="caption"></b><span>Selecione a caixa para ler o resumo ou use + para abrir as comunicações.</span></div>
+ <div class="network" id="net"><svg id="wires" aria-hidden="true"></svg></div>
+ <div class="legend boardfoot"><span id="legend"></span><button id="reset">Limpar seleção</button></div>
+ </div>
+ <div class="clue" id="hint"></div>
+ <article id="detail" class="sheet" tabindex="-1" hidden></article>
+ </div>
+ <section id="explorer" hidden aria-label="Diagrama de comunicações">
+  <div class="map-tools">
+   <select id="chapter" aria-label="Capítulo"></select>
+   <select id="section" aria-label="Fase do capítulo"></select>
+   <select id="mode" aria-label="Perspectiva">
+    <option value="codigo">Implementado</option><option value="b3">Esperado pela B3</option>
+    <option value="comparar">Comparar com a B3</option>
+   </select>
+   <button id="settings" aria-expanded="false" aria-controls="layers">Camadas e filtros</button>
+  </div>
+  <div id="layers" hidden>
+   <select id="modality" aria-label="Modalidade"><option value="">Total e parcial</option><option value="total">Total</option><option value="parcial">Parcial</option></select>
+   <select id="severity" aria-label="Avaliação"><option value="">Todas as avaliações</option><option value="no">Divergências</option><option value="maybe">A confirmar</option><option value="yes">Compatíveis</option><option value="local">Internas</option></select>
+   <div id="media"></div>
+   <label><input type="checkbox" id="alternatives" checked>Alternativas</label>
+   <label><input type="checkbox" id="failures" checked>Falhas e interrupções</label>
+   <label><input type="checkbox" id="retries" checked>Retentativas</label>
+   <button id="clearMap">Restaurar filtros</button>
+  </div>
+  <div class="map-shell">
+   <div class="map-head">
+    <div class="map-status"><span id="mapCount" role="status"></span><span class="edge-info" id="edgeInfo"></span></div>
+    <div class="map-buttons">
+     <button id="minus" aria-label="Reduzir zoom">−</button><button id="scale" title="Voltar a 100%">100%</button>
+     <button id="plus" aria-label="Ampliar zoom">+</button>
+     <button id="center">Centralizar</button><button id="fit">Ajustar</button>
+     <button id="miniToggle" aria-pressed="true">Minimapa</button>
+     <button id="full" type="button" aria-pressed="false">Tela cheia</button>
+    </div>
+   </div>
+   <div class="map-frame">
+    <div id="viewport" tabindex="0" aria-label="Arraste para navegar. Setas movem o diagrama. Use + ou − para ampliar ou reduzir.">
+     <div id="paper"><div id="stage"></div></div>
+    </div>
+    <svg id="mini" role="img" aria-label="Minimapa com a área visível"></svg>
+    <aside id="inspector" aria-label="Detalhes da etapa" hidden>
+     <div class="drawer-head"><button id="closePanel">Fechar ×</button><button id="follow" aria-pressed="false">Destacar caminho</button></div>
+     <div id="panelBody"></div>
+    </aside>
+   </div>
+   <div class="map-foot"><span>→ Ligação direta</span><span>⇢ Condição ou mensagem assíncrona</span><span>↻ Nova tentativa</span><span>↗ Outra fase</span></div>
+  </div>
+  <p id="mapHelp">Uma caixa representa uma comunicação. A posição não define a ordem; só as setas indicam dependências. Os filtros não criam atalhos entre etapas.</p>
+  <div class="map-tools">
+   <input type="search" id="mapSearch" aria-label="Buscar em toda a jornada" placeholder="Localizar endpoint, fila, status ou sistema…">
+   <select id="evidence" aria-label="Evidência de produção"><option value="">Sem sobreposição de produção</option></select>
+   <select id="compareCase" aria-label="Segundo caso para comparação" hidden></select>
+   <button id="loadCase">Importar evidência local</button>
+   <input type="file" id="caseFile" accept=".json,application/json" hidden>
+  </div>
+  <div id="caseSummary" role="status"></div>
+  <details><summary>Como explorar o desenho e importar evidências</summary><div class="inside">
+   <p>Em Arquitetura, selecione Percurso principal para acompanhar os caminhos entre aplicações. Em Todos os capítulos, nós mostramos também as consultas e as exceções. O símbolo ↗ leva a outro bloco. A seta tracejada indica condição ou comunicação assíncrona, não uma garantia de entrega.</p>
+   <p>Em Processamento, as caixas mostram o que acontece em cada etapa. Clique na caixa para ver os contratos, o diagnóstico e as evidências. Use as setas do teclado ou arraste o fundo. Ctrl + roda do mouse altera o zoom. No celular, deslize para os lados e para baixo.</p>
+   <p>Em Esperado pela B3, nós mostramos o recorte normativo da jornada digital. Esse modo não descreve o canal manual NoMe. Em Comparar, cada regra aparece junto da comunicação correspondente. A cor do contrato não representa a execução de um protocolo.</p>
+   <p>Para comparar duas execuções, selecione uma evidência e depois um segundo caso. A comparação é por etapa, não prova de causa. Os registros de produção são recortes, sem consulta ao vivo.</p>
+   <p>Para importar um recorte local, use um arquivo JSON com uma ocorrência por elo, na ordem observada. O identificador aparece no painel da caixa. Use horário de Brasília e apenas os estados registro, alerta ou falha. Não inclua dados de clientes. Exemplo de formato, sem vínculo com produção:</p>
+   <code>[{"elo":"pedido-api","hora":"08:30:00","estado":"registro"}]</code>
+  </div></details>
+  <div id="mapMatches"></div>
+  <div class="pager" id="mapPager"></div>
+ </section>
+ </div>
+</main>
+<script src="../js/navegacao.js"></script>
+<script src="../js/comum.js"></script>
+<script src="../js/filtros.js"></script>
+<script src="dados/topicos.js"></script>
+<script src="../js/cartoes.js"></script>
+<script src="dados/contratos.js"></script>
+<script src="dados/referencias.js"></script>
+<script src="../js/capitulos.js"></script>
+<script src="dados/relacoes.js"></script>
+
+<script src="../js/tela.js"></script>
+<script src="../js/diagrama.js"></script>
+<script src="../js/mapa.js"></script>
+</body>
+</html>
