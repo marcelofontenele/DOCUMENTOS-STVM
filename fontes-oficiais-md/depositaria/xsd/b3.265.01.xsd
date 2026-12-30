@@ -1,0 +1,162 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--version="1.0"-->
+<xs:schema elementFormDefault="qualified" targetNamespace="urn:b3.265.01.xsd" xmlns="urn:b3.265.01.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="Document" type="Document" />
+  <xs:complexType name="Document">
+    <xs:sequence>
+      <xs:element name="DpstApprvlReq" type="DepositApprovalRequest" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DepositApprovalRequest">
+    <xs:sequence>
+      <xs:element name="Id" minOccurs="1" maxOccurs="1" type="TransactiontIdentification4" />
+      <xs:element name="PtyId" minOccurs="1" maxOccurs="1" type="PartyIdentification2Choice" />
+      <xs:element name="RefDt" minOccurs="1" maxOccurs="1" type="DateAndDateTimeChoice" />
+      <xs:element name="DpstInf" minOccurs="1" maxOccurs="1" type="SecuritiesTradeDetailsBVMF17" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TransactiontIdentification4">
+    <xs:sequence>
+      <xs:element name="TxId" minOccurs="1" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PartyIdentification2Choice">
+    <xs:sequence>
+      <xs:element name="PrtryId" minOccurs="1" maxOccurs="1" type="GenericIdentification1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GenericIdentification1">
+    <xs:sequence>
+      <xs:element name="Id" minOccurs="1" maxOccurs="1" type="Max35Text" />
+      <xs:element name="Issr" minOccurs="1" maxOccurs="1" type="Max35Text" />
+      <xs:element name="SchmeNm" minOccurs="1" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DateAndDateTimeChoice">
+    <xs:sequence>
+      <xs:element name="Dt" minOccurs="1" maxOccurs="1" type="ISODate" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecuritiesTradeDetailsBVMF17">
+    <xs:sequence>
+      <xs:element name="CmonId" minOccurs="1" maxOccurs="1" type="Max35Text" />
+      <xs:element name="DpstXprtnDt" minOccurs="1" maxOccurs="1" type="ISODate" />
+      <xs:element name="IsseDt" minOccurs="1" maxOccurs="1" type="ISODate" />
+      <xs:element name="CtdnInf" minOccurs="0" maxOccurs="1" type="PartyIdentificationAndAccount3" />
+      <xs:element name="SubAcct" minOccurs="0" maxOccurs="1" type="Max5Text" />
+      <xs:element name="Nm" minOccurs="1" maxOccurs="1" type="RestrictedFINXMax140Text" />
+      <xs:element name="DocInf" minOccurs="1" maxOccurs="1" type="GenericIdentification10" />
+      <xs:element name="FinInstrmAttrbts" minOccurs="1" maxOccurs="1" type="FinancialInstrumentAttributesBVMF35" />
+      <xs:element name="Qty" minOccurs="1" maxOccurs="1" type="int" />
+      <xs:element name="StsCd" minOccurs="0" maxOccurs="1" type="Max10Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PartyIdentificationAndAccount3">
+    <xs:sequence>
+      <xs:element name="PtyId" minOccurs="1" maxOccurs="1" type="PartyIdentification2Choice" />
+      <xs:element name="AcctId" minOccurs="1" maxOccurs="1" type="AccountIdentification1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AccountIdentification1">
+    <xs:sequence>
+      <xs:element name="Prtry" minOccurs="1" maxOccurs="1" type="SimpleIdentificationInformation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SimpleIdentificationInformation">
+    <xs:sequence>
+      <xs:element name="Id" minOccurs="1" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GenericIdentification10">
+    <xs:sequence>
+      <xs:element name="Id" minOccurs="1" maxOccurs="1" type="Max35Text" />
+      <xs:element name="XtndedIdTp" minOccurs="1" maxOccurs="1" type="Extended350Code" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="FinancialInstrumentAttributesBVMF35">
+    <xs:sequence>
+      <xs:element name="ISIN" minOccurs="1" maxOccurs="1" type="ISINIdentifier" />
+      <xs:element name="DstrbtnId" minOccurs="1" maxOccurs="1" type="int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="Extended350Code">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="350" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="int">
+    <xs:restriction base="xs:int"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ISINIdentifier">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9]{12,12}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ISODate">
+    <xs:restriction base="xs:date"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max10Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="10" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max35Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="35" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max5Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="5" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PersonIdentificationType1Code">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+      <xs:enumeration value="" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RestrictedFINXMax140Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="140" />
+      <xs:minLength value="1" />
+      <xs:pattern value="[0-9a-zA-Z/\-\?:\(\)\.,'\+ ]{1,140}" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--version="1.0"-->
+<xs:schema elementFormDefault="qualified" targetNamespace="urn:SUPL.semt.021.001.07.xsd" xmlns="urn:SUPL.semt.021.001.07.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="Document" type="Document" />
+  <xs:complexType name="Document">
+    <xs:sequence>
+      <xs:element name="SctiesStmtQrySDV07" type="SecuritiesStatementQuerySDV07" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecuritiesStatementQuerySDV07">
+    <xs:sequence>
+      <xs:element name="AddtlQryParams" minOccurs="0" maxOccurs="unbounded" type="SecuritiesTradeDetailsBVMF10" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecuritiesTradeDetailsBVMF10">
+    <xs:sequence>
+      <xs:element name="PlcAndNm" minOccurs="1" maxOccurs="1" type="Max350Text" fixed="//Document/SctiesStmtQryV07" />
+      <xs:element name="SubAcct" minOccurs="0" maxOccurs="1" type="Max5Text" />
+      <xs:element name="SctyId" minOccurs="0" maxOccurs="1" type="SecurityIdentificationBVMF29" />
+      <xs:element name="FinInstrmAttrbts" minOccurs="0" maxOccurs="1" type="FinancialInstrumentAttributesBVMF70" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecurityIdentificationBVMF29">
+    <xs:sequence>
+      <xs:element name="ISIN" minOccurs="1" maxOccurs="1" type="ISINIdentifier" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="FinancialInstrumentAttributesBVMF70">
+    <xs:sequence>
+      <xs:element name="DstrbtnId" minOccurs="1" maxOccurs="1" type="int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="int">
+    <xs:restriction base="xs:int"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ISINIdentifier">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9]{12,12}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max350Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="350" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max5Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="5" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

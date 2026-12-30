@@ -1,0 +1,19 @@
+{
+    "data": {
+        "investor": {
+            "investorName": "Rodrigo Magalhães Vasco",
+            "documentNumber": "00011122299",
+            "documentTypeName": "CPF"
+        },
+        "authorization": {
+            "authorizationToken": "155082098e134fa14279e7baa4cf8270",
+            "authorizedIndicator": true,
+            "authorizedDescription": "Sucesso"
+        },
+        "protocolNumber": "20241214005224751927",
+        "requestedTransactionId": "BTG-909103090009",
+        "transactionDateTime": "2024-01-01T08:00:00.0Z",
+        "transactionTypeCode": 1,
+        "assetsAccount": []
+    }
+}

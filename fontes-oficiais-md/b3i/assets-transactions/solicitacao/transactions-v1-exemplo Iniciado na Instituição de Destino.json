@@ -1,0 +1,73 @@
+{
+    "data": {
+        "investor": {
+            "investorName": "Rodrigo Magalhães Vasco",
+            "documentNumber": "00011122299",
+            "documentTypeName": "CPF"
+        },
+        "originDocumentNumber": "35557544000133",
+        "destinationDocumentNumber": "40374465000127",
+        "originInvestorCode": "1111",
+        "destinationInvestorCode": "2222",
+        "transactionDateTime": "2024-01-01T08:00:00.0Z",
+        "transactionLocationTypeCode": "STVM_DESTINO",
+        "totalPortabilityIndicator": false,
+        "assetsAccount": [
+            {
+                "originAccountNumber": "1111",
+                "destinationAccountNumber": "2222",
+                "accountTypeCode": "LISTADOS",
+                "totalTransferAssetIndicator": false,
+                "assets": [
+                    {
+                        "assetCode": "PETR4",
+                        "assetQuantity": 133
+                    },
+                    {
+                        "assetCode": "B3SA3",
+                        "assetQuantity": 90,
+                        "eventIndicator": true
+                    },
+                    {
+                        "assetCode": "MGLU3",
+                        "eventIndicator": true
+                    }
+                ]
+            },
+            {
+                "originAccountNumber": null,
+                "destinationAccountNumber": "34112.10-3",
+                "accountTypeCode": "BALCAO",
+                "totalTransferAssetIndicator": false,
+                "assets": [
+                    {
+                        "assetCode": "CVRDA6",
+                        "assetQuantity": 133
+                    },
+                    {
+                        "assetCode": "DEB12345",
+                        "assetQuantity": 133
+                    }
+                ]
+            },
+            {
+                "originAccountNumber": "3123-11",
+                "destinationAccountNumber": "9100-22",
+                "accountTypeCode": "OUTROS",
+                "totalTransferAssetIndicator": false,
+                "assets": [
+                    {
+                        "assetCode": "92837461713839",
+                        "assetQuantity": 133
+                    }
+                ]
+            },
+            {
+                "originAccountNumber": "2121-12",
+                "destinationAccountNumber": "8200-33",
+                "accountTypeCode": "OUTROS",
+                "totalTransferAssetIndicator": true
+            }
+        ]
+    }
+}

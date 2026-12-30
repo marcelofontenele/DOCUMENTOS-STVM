@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--version="1.0"-->
+<xs:schema elementFormDefault="qualified" targetNamespace="urn:SUPL.semt.002.001.10.xsd" xmlns="urn:SUPL.semt.002.001.10.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="Document" type="Document" />
+  <xs:complexType name="Document">
+    <xs:sequence>
+      <xs:element name="SctiesBalCtdyRptSDV10" type="SecuritiesBalanceCustodyReportSDV10" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecuritiesBalanceCustodyReportSDV10">
+    <xs:sequence>
+      <xs:element name="SubAcctDtlsXtnsn" minOccurs="1" maxOccurs="1" type="SubAccountIdentificationBVMF1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SubAccountIdentificationBVMF1">
+    <xs:sequence>
+      <xs:element name="PlcAndNm" minOccurs="1" maxOccurs="1" type="Max350Text" fixed="//Document/SubAcctDtls" />
+      <xs:element name="SfkpgAcct" minOccurs="1" maxOccurs="1" type="SecuritiesAccount26" />
+      <xs:element name="BalForSubAcct" minOccurs="1" maxOccurs="1" type="BalanceForSubAccountBVMF1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecuritiesAccount26">
+    <xs:sequence>
+      <xs:element name="Id" minOccurs="1" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BalanceForSubAccountBVMF1">
+    <xs:sequence>
+      <xs:element name="SubAcct" minOccurs="1" maxOccurs="1" type="Max5Text" />
+      <xs:element name="FinInstrmAttrbts" minOccurs="1" maxOccurs="1" type="SecurityIdentificationSD6" />
+      <xs:element name="AnlytclBalDtls" minOccurs="0" maxOccurs="unbounded" type="BalanceInformation2" />
+      <xs:element name="BlckdBalDtls" minOccurs="0" maxOccurs="unbounded" type="BalanceInformation1" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecurityIdentificationSD6">
+    <xs:sequence>
+      <xs:element name="TckrSymb" minOccurs="0" maxOccurs="1" type="TickerIdentifier" />
+      <xs:element name="DstrbtnId" minOccurs="1" maxOccurs="1" type="int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BalanceInformation2">
+    <xs:sequence>
+      <xs:element name="AcqstnDt" minOccurs="0" maxOccurs="1" type="ISODate" />
+      <xs:element name="AcqstnPric" minOccurs="0" maxOccurs="1" type="ActiveCurrencyAndAmount" />
+      <xs:element name="Qty" minOccurs="1" maxOccurs="1" type="DecimalNumber" />
+      <xs:element name="SctiesLndgInd" minOccurs="0" maxOccurs="1" type="YesNoIndicator" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="BalanceInformation1">
+    <xs:sequence>
+      <xs:element name="BlckTp" minOccurs="1" maxOccurs="1" type="ExternalBlockTypeCode" />
+      <xs:element name="StartBlckdBalDt" minOccurs="0" maxOccurs="1" type="ISODate" />
+      <xs:element name="BlckXprtnDt" minOccurs="0" maxOccurs="1" type="ISODate" />
+      <xs:element name="BlckdQty" minOccurs="0" maxOccurs="1" type="DecimalNumber" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ActiveCurrencyCode">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{3,3}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ActiveCurrencyAndAmount">
+    <xs:simpleContent>
+      <xs:extension base="ActiveCurrencyAndAmount_SimpleType">
+        <xs:attribute name="Ccy" type="ActiveCurrencyCode" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="ActiveCurrencyAndAmount_SimpleType">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="5" />
+      <xs:minInclusive value="0" />
+      <xs:totalDigits value="18" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="DecimalNumber">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="17" />
+      <xs:totalDigits value="18" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ExternalBlockTypeCode">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="2" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="int">
+    <xs:restriction base="xs:int"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ISODate">
+    <xs:restriction base="xs:date"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max350Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="350" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max35Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="35" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max5Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="5" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TickerIdentifier">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="35" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="YesNoIndicator">
+    <xs:restriction base="xs:boolean"></xs:restriction>
+  </xs:simpleType>
+</xs:schema>

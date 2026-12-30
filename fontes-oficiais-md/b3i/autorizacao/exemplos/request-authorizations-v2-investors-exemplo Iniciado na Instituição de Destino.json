@@ -1,0 +1,56 @@
+{
+    "data": {
+        "investor": {
+            "investorName": "Rodrigo Magalhães Vasco",
+            "documentNumber": "00011122299",
+            "documentTypeName": "CPF"
+        },
+        "protocolNumber": "20241214005224751927",
+        "transactionTypeCode": 3,
+        "transactionDateTime": "2024-01-01T08:00:00.0Z",
+        "transactionExpirationDateTime": "2024-01-01T08:00:00.0Z",
+        "destinationDocumentNumber": "40374465000127",
+        "originCustodianCode": "9999",
+        "destinationCustodianCode": "0000",
+        "originInvestorCode": "1111",
+        "destinationInvestorCode": "2222",
+        "totalPortabilityIndicator": true,
+        "assetsAccount": [
+            {
+                "originAccountNumber": "1111",
+                "accountTypeCode": "LISTADOS",
+                "totalTransferAssetIndicator": false,
+                "assets": [
+                    {
+                        "assetCode": "PETR4",
+                        "assetQuantity": 5000
+                    },
+                    {
+                        "assetCode": "MGLU3",
+                        "assetQuantity": 100,
+                        "eventIndicator": true
+                    },
+                    {
+                        "assetCode": "B3SA3",
+                        "eventIndicator": true
+                    }
+                ]
+            },
+            {
+                "originAccountNumber": null,
+                "accountTypeCode": "BALCAO",
+                "totalTransferAssetIndicator": false,
+                "assets": [
+                    {
+                        "assetCode": "DEB12345",
+                        "assetQuantity": 133
+                    },
+                    {
+                        "assetCode": "DEB78910",
+                        "assetQuantity": 234
+                    }
+                ]
+            }
+        ]
+    }
+}

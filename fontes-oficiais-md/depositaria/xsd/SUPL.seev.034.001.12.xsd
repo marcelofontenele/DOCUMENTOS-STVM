@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--version="1.0"-->
+<xs:schema elementFormDefault="qualified" targetNamespace="urn:SUPL.seev.034.001.12.xsd" xmlns="urn:SUPL.seev.034.001.12.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="Document" type="Document" />
+  <xs:complexType name="Document">
+    <xs:sequence>
+      <xs:element name="CorpActnInstrStsAdvcSDV12" type="CorporateActionInstructionStatusAdviceSDV12" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="CorporateActionInstructionStatusAdviceSDV12">
+    <xs:sequence>
+      <xs:element name="Id" minOccurs="1" maxOccurs="1" type="TransactiontIdentificationBVMF4" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TransactiontIdentificationBVMF4">
+    <xs:sequence>
+      <xs:element name="PlcAndNm" minOccurs="1" maxOccurs="1" type="Max350Text" fixed="//Document/CorpActnInstrStsAdvcV12" />
+      <xs:element name="AcctOwnrTxId" minOccurs="1" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="Max350Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="350" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max35Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="35" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

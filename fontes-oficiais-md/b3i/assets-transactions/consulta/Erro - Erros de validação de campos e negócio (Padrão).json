@@ -1,0 +1,9 @@
+  {
+    "errors": [
+        {
+            "code": "0XX",
+            "title": "Campo Obrigatório",
+            "detail": "O campo transactionTypeCode é Obrigatório."           
+        }
+    ]
+}

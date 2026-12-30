@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--version="1.2"-->
+<xs:schema elementFormDefault="qualified" targetNamespace="urn:SUPL.sese.037.001.06.xsd" xmlns="urn:SUPL.sese.037.001.06.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="Document" type="Document" />
+  <xs:complexType name="Document">
+    <xs:sequence>
+      <xs:element name="PrtflTrfNtfctnV06SD" type="PortfolioTransferNotificationV06SD" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PortfolioTransferNotificationV06SD">
+    <xs:sequence>
+      <xs:element name="FinInstrmIdXtnsn" minOccurs="1" maxOccurs="1" type="SecurityIdentificationSD7" />
+      <xs:element name="TrfNtfctnDtlsXtnsn" minOccurs="1" maxOccurs="1" type="SecuritiesTradeDetailsBVMF4" />
+      <xs:element name="DlvrgSttlmPtiesXtnsn" minOccurs="1" maxOccurs="1" type="SecuritiesTradeDetailsBVMF5" />
+      <xs:element name="RcvgSttlmPtiesXtnsn" minOccurs="1" maxOccurs="1" type="SecuritiesTradeDetailsBVMF5" />
+      <xs:element name="OthrBizPtiesXtnsn" minOccurs="0" maxOccurs="1" type="OtherPartiesBVMF1" />
+      <xs:element name="PstlAdrXtnsn" minOccurs="0" maxOccurs="1" type="PostalAddressBVMF9" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecurityIdentificationSD3">
+    <xs:sequence>
+      <xs:element name="PlcAndNm" minOccurs="1" maxOccurs="1" type="Max350Text" fixed="//Document/PrtflTrfNtfctnV06/TrfNtfctnDtls" />
+      <xs:element name="SctyClssfctn" minOccurs="0" maxOccurs="1" type="ExternalSecurityClassificationCode" />
+      <xs:element name="TckrSymb" minOccurs="0" maxOccurs="1" type="TickerIdentifier" />
+      <xs:element name="DstrbtnId" minOccurs="1" maxOccurs="1" type="int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecurityIdentificationSD7">
+    <xs:sequence>
+      <xs:element name="PlcAndNm" minOccurs="1" maxOccurs="1" type="Max350Text" fixed="//Document/PrtflTrfNtfctnV06/TrfNtfctnDtls" />
+      <xs:element name="SctyClssfctn" minOccurs="0" maxOccurs="1" type="ExternalSecurityClassificationCode" />
+      <xs:element name="TckrSymb" minOccurs="0" maxOccurs="1" type="TickerIdentifier" />
+      <xs:element name="DstrbtnId" minOccurs="0" maxOccurs="1" type="int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecuritiesTradeDetailsBVMF4">
+    <xs:sequence>
+      <xs:element name="PlcAndNm" minOccurs="1" maxOccurs="1" type="Max350Text" fixed="//Document/PrtflTrfNtfctnV06/TrfNtfctnDtls" />
+      <xs:element name="AcctSvcrTxId" minOccurs="0" maxOccurs="1" type="Max35Text" />
+      <xs:element name="TrfRsns" minOccurs="0" maxOccurs="1" type="ExternalTransferReasonsCode" />
+      <xs:element name="UnitPric" minOccurs="0" maxOccurs="1" type="RestrictedBVMF3ActiveOrHistoricCurrencyAnd8DecimalAmount" />
+      <xs:element name="ErngVal" minOccurs="0" maxOccurs="1" type="RestrictedBVMF3ActiveOrHistoricCurrencyAnd2DecimalAmount" />
+      <xs:element name="DealPric" minOccurs="0" maxOccurs="1" type="RestrictedBVMF2ActiveOrHistoricCurrencyAnd4DecimalAmount" />
+      <xs:element name="CorpActnEvtId" minOccurs="0" maxOccurs="1" type="Max35Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SecuritiesTradeDetailsBVMF5">
+    <xs:sequence>
+      <xs:element name="PlcAndNm" minOccurs="1" maxOccurs="1" type="Max350Text" fixed="//Document/PrtflTrfNtfctnV06/TrfNtfctnDtls" />
+      <xs:element name="SubAcct" minOccurs="1" maxOccurs="1" type="Max5Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="OtherPartiesBVMF1">
+    <xs:sequence>
+      <xs:element name="PlcAndNm" minOccurs="1" maxOccurs="1" type="Max350Text" fixed="//Document/PrtflTrfNtfctnV06/TrfNtfctnDtls" />
+      <xs:element name="Nm" minOccurs="1" maxOccurs="1" type="RestrictedFINXMax140Text" />
+      <xs:element name="CtryOfBirth" minOccurs="0" maxOccurs="1" type="ExternalCountryCode" />
+      <xs:element name="MrtlSts" minOccurs="0" maxOccurs="1" type="ExternalMaritalStatusCode" />
+      <xs:element name="BirthDt" minOccurs="0" maxOccurs="1" type="ISODate" />
+      <xs:element name="Email" minOccurs="0" maxOccurs="1" type="Max100Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PostalAddressBVMF9">
+    <xs:sequence>
+      <xs:element name="StrtNm" minOccurs="0" maxOccurs="1" type="Max70Text" />
+      <xs:element name="TwnNm" minOccurs="0" maxOccurs="1" type="Max35Text" />
+      <xs:element name="PstCd" minOccurs="0" maxOccurs="1" type="Max16Text" />
+      <xs:element name="CtrySubDvsn" minOccurs="0" maxOccurs="1" type="Max50Text" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ExternalCountryCode">
+    <xs:restriction base="xs:string">
+      <xs:length value="3" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ExternalMaritalStatusCode">
+    <xs:restriction base="xs:int"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ExternalSecurityClassificationCode">
+    <xs:restriction base="xs:int"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ExternalTransferReasonsCode">
+    <xs:restriction base="xs:int"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="int">
+    <xs:restriction base="xs:int"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ISODate">
+    <xs:restriction base="xs:date"></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max100Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="100" />
+      <xs:minLength value="0" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max16Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="16" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max350Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="350" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max35Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="35" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max50Text">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+      <xs:maxLength value="50" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max5Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="5" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="Max70Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="70" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="ActiveOrHistoricCurrencyCode">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{3,3}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="RestrictedBVMF2ActiveOrHistoricCurrencyAnd4DecimalAmount">
+    <xs:simpleContent>
+      <xs:extension base="RestrictedBVMF2ActiveOrHistoricCurrencyAnd4DecimalAmount_SimpleType">
+        <xs:attribute name="Ccy" type="ActiveOrHistoricCurrencyCode" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="RestrictedBVMF2ActiveOrHistoricCurrencyAnd4DecimalAmount_SimpleType">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="4" />
+      <xs:totalDigits value="19" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="RestrictedBVMF3ActiveOrHistoricCurrencyAnd2DecimalAmount">
+    <xs:simpleContent>
+      <xs:extension base="RestrictedBVMF3ActiveOrHistoricCurrencyAnd2DecimalAmount_SimpleType">
+        <xs:attribute name="Ccy" type="ActiveOrHistoricCurrencyCode" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="RestrictedBVMF3ActiveOrHistoricCurrencyAnd2DecimalAmount_SimpleType">
+    <xs:restriction base="xs:decimal">
+      <xs:fractionDigits value="2" />
+      <xs:totalDigits value="18" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="RestrictedBVMF3ActiveOrHistoricCurrencyAnd8DecimalAmount">
+    <xs:simpleContent>
+      <xs:extension base="RestrictedBVMF3ActiveOrHistoricCurrencyAnd8DecimalAmount_SimpleType">
+        <xs:attribute name="Ccy" type="ActiveOrHistoricCurrencyCode" use="required" />
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="RestrictedBVMF3ActiveOrHistoricCurrencyAnd8DecimalAmount_SimpleType">
+    <xs:restriction base="xs:decimal">
+      <xs:totalDigits value="24" />
+      <xs:fractionDigits value="8" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="RestrictedFINXMax140Text">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="140" />
+      <xs:minLength value="1" />
+      <xs:pattern value="[0-9a-zA-Z/\-\?:\(\)\.,'\+ ]{1,140}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TickerIdentifier">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="35" />
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>
