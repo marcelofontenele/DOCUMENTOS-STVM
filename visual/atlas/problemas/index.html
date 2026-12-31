@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Problemas conhecidos · Atlas de custódia</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/atlas.css">
+<link rel="stylesheet" href="../css/problemas.css">
+<body data-page="problemas">
+<main>
+ <div class="intro">
+  <div><div class="label">Produção · STVM</div><h1>Problemas <span>conhecidos</span></h1></div>
+  <p>Investigue um sinal e abra a comunicação correspondente. Os registros são históricos, não um monitor em tempo real. A criticidade não indica conformidade com a B3.</p>
+ </div>
+ <form id="issueFilters" role="search">
+  <div class="row">
+   <input type="search" id="query" aria-label="Buscar problemas" placeholder="Buscar sintoma, código, fila ou evento…">
+   <button type="reset">Limpar filtros</button>
+  </div>
+  <div id="facets"></div>
+ </form>
+ <div class="row issue-heading">
+  <h2 id="matches" role="status"></h2>
+  <span>Por criticidade · corte de 30/12/2026 · conferência em 31/12</span>
+ </div>
+ <p>“Compartilhado” indica infraestrutura comum, não falha confirmada nas duas jornadas. “Ambas” inclui as duas direções. Comparações e pontos de investigação não recebem alertas.</p>
+ <section id="issues" aria-label="Fichas de investigação"></section>
+ <details><summary>Fontes, períodos e limites das contagens</summary><div class="inside">
+  <p><a href="../../../../Toro.STVM.Orquestrador/docs/planos/relatorio-problemas-producao-2026-12-30.md">Relatório de problemas em produção · 30/12/2026</a> · 21/12 às 19:33:03 a 30/12 às 16:19 BRT. Para A21, o dia 21 entra inteiro. Quando a ficha aponta outro recorte, vale a janela indicada. Os links para o relatório exigem o repositório vizinho.</p>
+  <p>Conferência em leitura no CloudWatch PRD: 1.542 registros na busca conjunta de A5, A10, A15 e M26, incluindo repetições e tratamento de erro. Para identificar a direção cruzamos o protocolo-base com transactionLocationTypeCode em registros de uma única base. Para M10, cruzamos as bases do aviso de divergência com a direção no delivery. Não somamos consultas sobrepostas.</p>
+  <p>Para M19, a busca literal no Kibana usou log-service*, serviço Toro.iMercado.Gateway. O nível INFO não exclui rejeição técnica no conteúdo. Não consultamos o saldo do cliente, banco ou API transacional.</p>
+  <p>Linhas do log, tentativas, mensagens, itens e protocolos são unidades distintas. Uma ficha pode descrever outro aspecto do mesmo caso. A criticidade “A confirmar” indica que o relatório não atribuiu um nível próprio.</p>
+  <div class="index"><a href="../entrada/producao.html">Evidências de entrada ↗</a><a href="../saida/producao.html">Evidências de saída ↗</a></div>
+ </div></details>
+</main>
+<script src="../js/navegacao.js"></script>
+<script src="../js/comum.js"></script>
+<script src="dados/catalogo.js"></script>
+<script src="../js/problemas.js"></script>
+<script src="lista.js"></script>
+</body></html>

@@ -59,6 +59,7 @@ async function open(page){
 }
 async function checkDiagram(area){
  await open(area+"/index.html");
+ assert(await js(`!$('issueLayer').checked&&!document.querySelector('.issue-marker')`));
  assert(await js("document.querySelectorAll('.stop').length>=9"));
  await js("document.querySelector('.zoom-in').click()");
  await until("!!chosen");
@@ -138,12 +139,69 @@ async function checkDiagram(area){
  await js(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`);
  assert(await js(`!document.querySelector('.map-shell').classList.contains('maximized')`));
 }
+async function checkIssues(width){
+ await open("problemas/index.html");
+ if(width===1440){
+  const urls=await js(`Array.from(document.querySelectorAll('#issues a[href*="elo="]'),a=>a.getAttribute('href').slice(3))`);
+  for(const url of urls){
+   await open(url);
+   await until(`typeof chosen!=="undefined"&&chosen===params.get("elo")`);
+   assert(await js(`$('panelBody').querySelector(".issue-note a").hash==="#"+params.get("problema")`),url);
+  }
+  await open("problemas/index.html");
+ }
+ await js(`$('query').value="ebvmf0307";$('query').dispatchEvent(new Event("input",{bubbles:true}))`);
+ assert(await js(`$('issues').children.length===1&&!!$('M19')&&!$('M19').querySelector("a[href*='elo=']")`));
+ await js(`$('filter-scope').value="Entrada";render()`);
+ assert(await js(`$('issues').innerText.includes("Nenhum problema")`));
+ await js(`$('issueFilters').reset()`);
+ await until(`!!$('C1')&&!!$('C2')`);
+ assert.equal(await js(`document.querySelectorAll('#issues details').length`),20);
+ await js(`$('filter-scope').value='Entrada';$('filter-product').value='RV';$('filter-apps').value='Renda Variável';$('filter-status').value='Divergência comprovada';render()`);
+ assert(await js(`$('issues').innerText.includes('Nenhum problema')`));
+ await js(`$('filter-scope').value='Saída';render()`);
+ assert(await js(`!!$('FIX04')&&$('issues').children.length===1`));
+ await js(`$('issueFilters').reset()`);
+ await until(`!!$('A13')`);
+ await js(`$('A13').open=true;$('A15').open=true;$('M19').open=true`);
+ assert.equal(await js("document.documentElement.scrollWidth-document.documentElement.clientWidth"),0);
+ await open("problemas/index.html#A21");
+ assert(await js(`$('A21').open&&$('A21').innerText.includes("161 entradas")`));
+ await js(`$('A21').querySelector('a[href*="elo=rv-revisao"]').click()`);
+ await until(`typeof chosen!=="undefined"&&chosen==="rv-revisao"`);
+ assert(await js(`$('issueLayer').checked&&!!$('panelBody').querySelector('[data-panel="prd"][aria-pressed="true"]')`));
+ assert(await js(`!!$('panelBody').querySelector('a[href$="#A21"]')`));
+ await js(`$('issueLayer').click()`);
+ assert(await js(`!document.querySelector('.issue-marker')`));
+ await js(`$('issueLayer').click();document.querySelector('[data-issue="rv-revisao"]').click()`);
+ assert(await js(`$('panelBody').innerText.includes("A21")`));
+ await js(`$('panelBody').querySelector('a[href$="#A21"]').click()`);
+ await until(`document.getElementById("A21")?.open`);
+ await open("entrada/index.html?elo=rv-receber&problema=A21");
+ await until(`typeof chosen!=="undefined"&&chosen==="rv-receber"`);
+ assert(await js(`$('panelBody').innerText.includes("161 entradas")&&$('panelBody').innerText.includes("linha do tempo individual")&&!$('panelBody').innerText.includes("Não há registro vinculado")`));
+ await open("saida/index.html?elo=mensagem-status");
+ await until(`typeof chosen!=="undefined"&&chosen==="mensagem-status"`);
+ const before=await js(`[$('stage').offsetHeight,$('box-mensagem-status').offsetTop,$('box-mensagem-status').className.split(" ")[1]]`);
+ await js(`$('issueLayer').click()`);
+ assert.equal(await js(`document.querySelectorAll('[data-issue="mensagem-status"]').length`),1);
+ assert.equal(await js(`document.querySelector('[data-issue="mensagem-status"]').textContent`),"⚠ 2");
+ assert.deepEqual(await js(`[$('stage').offsetHeight,$('box-mensagem-status').offsetTop,$('box-mensagem-status').className.split(" ")[1]]`),before);
+ await js(`document.querySelector('[data-issue="mensagem-status"]').focus()`);
+ assert.equal(await js("document.activeElement.dataset.issue"),"mensagem-status");
+ await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",text:"\r",windowsVirtualKeyCode:13});
+ await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ await until(`$('panelBody').querySelectorAll('.issue-note').length===2`);
+}
 async function test(){
  const {targetId}=await send("Target.createTarget",{url:"about:blank"});
  sessionId=(await send("Target.attachToTarget",{targetId,flatten:true})).sessionId;
  for(const domain of ["Runtime","Network","Page"])await send(domain+".enable");
  for(const width of [1440,1024,390]){
   await send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
+  await open("index.html");
+  assert(await js(`!!document.querySelector('a[href="problemas/index.html"]')`));
+  await checkIssues(width);
   await open("index.html");
   assert.equal(await js("document.querySelectorAll('.launch').length"),2);
   for(const area of ["entrada","saida"]){

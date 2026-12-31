@@ -27,6 +27,7 @@ document.body.insertAdjacentHTML("afterbegin",`
   <div class="areas">
    <a href="${prefix}entrada/index.html" ${area==="entrada"?'aria-current="true"':""}>Entrada</a>
    <a href="${prefix}saida/index.html" ${area==="saida"?'aria-current="true"':""}>Saída</a>
+   <a href="${prefix}problemas/index.html" ${area==="problemas"?'aria-current="page"':""}>Problemas conhecidos</a>
   </div>
  </header>`);
 if(entry){

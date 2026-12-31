@@ -40,6 +40,19 @@ Abra `index.html` no navegador. O atlas usa caminhos relativos e scripts clássi
 
 ## Diagrama
 
+- **Problemas conhecidos** abre `problemas/index.html`. Para ir à ficha A21 use `problemas/index.html#A21`.
+  No diagrama, “Exibir problemas de produção” mostra um indicador por comunicação, sem mudar o parecer B3.
+  No nível Jornada, o controle abre a arquitetura para não marcar a fase inteira como afetada.
+- Em `problemas/dados/catalogo.js`, uma ficha tem ID permanente. Cada vínculo indica jornada, ID do elo,
+  rótulo e, opcionalmente, `investigação` ou `comparação` (sem marcador). Use `Compartilhado` para infraestrutura
+  comum e `Ambas` para os dois sentidos demonstrados. Sem direção comprovada, use `Não identificado`.
+- Acrescente novos levantamentos a `revisoes` em ordem cronológica por ID, com `id`, `date` (AAAA-MM-DD),
+  `source`, `evidence` e, quando aplicável, `status`, `cause`, `fix`, `tow`, `test`. A data identifica o
+  levantamento, não a primeira ocorrência. Não apague o corte anterior. Resolvidos e comportamentos legítimos
+  permanecem no catálogo sem marcador ativo. Não versionar dados pessoais, chaves ou protocolos reais.
+- `node visual/atlas/validar-problemas.cjs` compara conteúdo com `cd04df5`, valida referências por jornada,
+  exercício de filtros e transições históricas. O teste precisa do histórico Git do mapa, o HTML não.
+
 - `entrada/index.html?elo=fundos-validar` abre uma comunicação. `?caso=entrega` e `?caso=plano`
   selecionam recortes de produção. O parâmetro `?topico=cedo` abre o elo do diagnóstico correspondente.
 - `phase` e `hop` recebem IDs estáveis. A chave do elo deve iniciar com o ID da fase seguido de hífen.

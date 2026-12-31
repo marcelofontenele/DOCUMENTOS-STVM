@@ -1,6 +1,21 @@
 "use strict";
 
 const canvas=createCanvas($("viewport"),$("paper"),$("stage"),$("mini"));
+let problemFocus="";
+function markProblems(card,id){
+ card.querySelector(".issue-marker")?.remove();
+ if(!$("issueLayer").checked)return;
+ const count=porElo(area,id,problemas,$("product").value).length;
+ if(count)card.insertAdjacentHTML("beforeend",`<button class="issue-marker" data-issue="${id}" aria-label="Problemas de produção: ${count}">⚠ ${count}</button>`);
+}
+$("issueLayer").onchange=()=>{
+ if(level==="jornada"&&$("issueLayer").checked){
+  normalMode();
+  setLevel("arquitetura","","todos");
+  return;
+ }
+ for(const [id,row] of visibleNodes)if(!row.parent&&!row.expected)markProblems($("box-"+id),id);
+};
 const nodes=new Map(),loaded=new Set();
 const collapsed=new Set();
 const chapterOf=new Map(Object.entries(groups).flatMap(([chapter,names])=>names.map(name=>[name,chapter])));
@@ -146,6 +161,7 @@ function renderBox(row){
   ${other&&!row.expected?`<span class="signal ${other[2]||"registro"}">B · ${observed(other)}</span>`:""}
  </button>`;
  if(!row.expected&&!row.parent){
+  markProblems(card,row.key);
  const jumps=edges.filter(e=>e.from===row.key&&phaseKey(e.to)!==row.phase.key&&targetAllowed(e.to)&&
    (currentChapter!=="percurso"||!visibleNodes.has(e.to)));
   for(const jump of jumps){
@@ -180,7 +196,8 @@ function redraw(focus="",direction=0){
  }
  if(sections.length&&!count)$("mapCount").textContent="Fases recolhidas · clique em + para abrir";
  if(focus&&visibleNodes.has(focus)){
-  inspectBox(focus);
+  inspectBox(focus,focus===problemFocus?"prd":"como");
+  problemFocus="";
   canvas.focus(focus,direction<0);
   if(direction&&canvas.motion()==="smooth"){
    $("stage").animate([{translate:`0 ${direction*100}px`,opacity:.4},{translate:"0 0",opacity:1}],
@@ -234,7 +251,7 @@ async function showMap(id="",chapter=currentChapter,section=""){
 }
 function setLevel(value,id="",chapter=currentChapter){
  level=value;
- for(const button of $("levels").children)button.setAttribute("aria-pressed",String(button.dataset.level===level));
+ for(const button of $("levels").querySelectorAll("button"))button.setAttribute("aria-pressed",String(button.dataset.level===level));
  $("overview").hidden=level!=="jornada";
  $("explorer").hidden=level==="jornada";
  if(level==="jornada"){
@@ -334,10 +351,11 @@ function inspectBox(key,tab="como"){
    ${source.verb==="SQS"&&dlqs.has(source.path)?`<h3>Fila de erro</h3><code>${dlqs.get(source.path)}</code>`:""}
    <p>${source.note}</p><div class="sources">${source.source||source.phase.source}</div>`,
   prd:`<h3>${$("evidence").value?productionCases[$("evidence").value].name:"Evidências disponíveis"}</h3>
+   ${problemPanel(id)}
    ${point?`<p>${observed(point)}</p>`:""}
    ${Object.entries(productionCases).filter(([,c])=>c.points[id]).map(([caseId,c])=>
     `<p><button data-case="${caseId}">${c.name} · ${observed(c.points[id])}</button></p>`).join("")||
-    "<p>Não há registro vinculado a esta comunicação nos recortes disponíveis. Isso não comprova falha.</p>"}
+    "<p>Não há linha do tempo individual para esta comunicação nos recortes disponíveis. Isso não comprova falha.</p>"}
    <a href="producao.html">Entender os recortes e os limites →</a>`,
   diagnostico:`<h3>${source.question}</h3><p><b>Onde acompanhar</b><br>${source.where}</p>
    ${diagnosisText(source)}<a href="diagnostico.html#${topic.id}">Diagnóstico da fase →</a>
@@ -465,6 +483,7 @@ $("workspace").addEventListener("click",event=>{
   else setLevel(d.level);
  }
  if(d.open)goTo(journeyTargets[d.open]);
+ if(d.issue){inspectBox(d.issue,"prd");canvas.focus(d.issue);$("closePanel").focus({preventScroll:true})}
  if(d.inspect)activate(d.inspect);
  if(d.isolate){normalMode();showMap(d.goto,chapterFor(d.goto),phaseKey(d.goto))}
  else if(d.goto)activate(d.goto);
@@ -519,6 +538,10 @@ document.addEventListener("keydown",e=>{
 });
 normalMode();
 const initial=params.get("elo")||journeyTargets[params.get("topico")];
+if(problemas.some(p=>p.id===params.get("problema")&&p.links.some(([a,k])=>a===area&&k===initial))){
+ problemFocus=initial;
+ $("issueLayer").checked=true;
+}
 if(outgoing&&["b3","destino"].includes(params.get("topico")))$("route").value=params.get("topico");
 if(Object.hasOwn(productionCases,params.get("caso")))setCase(params.get("caso"));
 else if(typeof initial==="string"&&chapterFor(initial))goTo(initial);

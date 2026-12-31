@@ -1,0 +1,30 @@
+#issues summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#issues summary .mono{color:var(--sea);min-width:55px}
+#issues summary small{display:block;margin-top:4px;color:var(--mute)}
+#issues summary span:nth-child(2){flex:1;min-width:min(215px,100%)}
+#issues summary:after{content:"+";font-size:22px;color:var(--sea)}
+#issues details[open] summary:after{content:"−"}
+#issues .priority-0{color:#842720;background:#ffe6de}
+#issues .priority-1{color:#794508;background:#fff0ce}
+#issues .priority-2{color:#244e69;background:#e3eff7}
+#issueFilters{background:#102535;color:white;border-radius:18px;padding:20px}
+#issueFilters input{flex:1;background:white;border-radius:10px;padding:12px;color:var(--ink);min-width:0;font-size:16px;cursor:text}
+#issueFilters button{border:1px solid #86aba9}
+#issueFilters button:hover{color:var(--ink)}
+#facets{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px}
+#facets label{font-size:13px;color:#cdf3e9;min-width:0}
+#facets select{display:block;margin-top:5px;width:100%;color:var(--ink);background:white;text-overflow:ellipsis}
+.issue-heading{margin:28px 0 8px;justify-content:space-between;color:var(--mute)}
+.issue-heading h2{color:var(--ink)}
+#issues summary,#issues .inside{overflow-wrap:anywhere}
+#issues .inside>*+*{margin-top:16px}
+#issues .cols h3{margin-bottom:8px}
+#issues details{scroll-margin:14px}
+#issues details[open]{border-color:var(--sea)}
+.issue-toggle{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;margin-left:auto}
+.issue-toggle input{accent-color:var(--sea);width:16px;height:16px}
+.map-node .issue-marker{position:absolute;right:9px;top:-13px;padding:3px 9px;
+ background:#ffdc98;color:#312308;border:2px solid #112c3c;border-radius:14px;font:bold 13px var(--mono)}
+.map-node .issue-marker:hover{background:#ffefcc}
+.issue-note{border-left:3px solid #d78330;padding:6px 12px;margin:14px 0;background:#fff4df;color:var(--ink)}
+@media(max-width:600px){#issues summary small,.issue-toggle{margin-left:0}}
