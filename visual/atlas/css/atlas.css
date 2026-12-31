@@ -1,4 +1,52 @@
 body{min-height:100vh;background-repeat:no-repeat}
+.areas{align-items:center}
+.notices{position:relative}
+#bell{display:flex;align-items:center;gap:5px;border:1px solid #b8cec6;padding:7px 9px;background:#fffffc}
+#bell b{border-radius:14px;background:var(--ink);color:var(--mint);padding:2px 7px;font:600 13px var(--mono)}
+#bell:hover,#bell[aria-expanded=true]{background:#d4e8df}
+#noticePanel{position:absolute;right:0;top:calc(100% + 10px);width:min(390px,92vw);z-index:30;
+ background:#fffffc;border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 46px #10253530;
+ padding:18px;max-height:70dvh;overflow:auto;overscroll-behavior:contain}
+#noticePanel p{font-size:14px;margin:4px 0 12px}
+#noticePanel a{display:block;padding:10px;color:var(--sea)}
+#noticePanel a:hover{background:#edf5ef}
+#noticePanel .notice-list{max-height:40dvh;overflow:auto;border-block:1px solid var(--line);margin-bottom:8px}
+#noticePanel .row{justify-content:space-between}
+#noticePanel button{padding:2px 9px;font-size:22px}
+#noticePanel details{border:0;margin:0}
+#noticePanel summary{font-size:14px;padding:10px;color:var(--sea)}
+#noticePanel details a{padding-left:26px;font-weight:400}
+#noticePanel .notice-id{font:600 12px var(--mono);color:var(--mute);margin-right:6px}
+.notice-group h4{margin:8px 0 0;padding:7px 10px;border-radius:7px;font-size:13px;
+ display:flex;justify-content:space-between;background:#e9eeef;color:#385869}
+.notice-group[data-priority="0"] h4{color:#8f291f;background:#ffe3dc}
+.notice-group[data-priority="1"] h4{color:#774203;background:#ffebca}
+.notice-group[data-priority="2"] h4{color:#23536b;background:#dfeff8}
+@media(max-width:740px){
+ header{position:relative;padding-top:22px}
+ header .areas{width:100%}
+ .notices{position:static}
+ #bell{position:absolute;right:0;top:19px}
+ #noticePanel{top:61px;width:100%}
+ header .brand{max-width:calc(92vw - 90px)}
+}
+.plain-issue p+p{margin-top:10px}
+.plain-lead{font-size:17px;line-height:1.55;color:var(--ink);max-width:78ch}
+main .sheet .plain-lead{margin:12px 0}
+.hop .plain-lead{font-size:16px}
+.hop .technical{margin:10px 0 4px}
+.hop .technical>summary{display:list-item;padding:9px 12px}
+.hop .technical .inside{padding:0 12px 12px}
+.technical .inside .transport{margin-top:8px}
+.technical{background:#f6f9f7;border:1px solid #d4e1dd}
+.technical>summary{font-size:14px;color:var(--sea);padding:12px 16px}
+.technical .inside{overflow-wrap:anywhere}
+.technical .inside p+p{margin-top:10px}
+#inspector .plain-issue p,#inspector .technical p{color:var(--ink)}
+.case-reading{margin:10px 0;line-height:1.55}
+.incident .technical,.incident .technical p{color:var(--ink)}
+.incident .technical p code,.incident .technical p:last-of-type code{color:var(--sea)}
+.incident .technical p{border-color:var(--line)}
 .home,nav a,.action,.areas a,.index a,.launch,.quick a{text-decoration:none;color:var(--ink)}
 nav,.areas,.quick{display:flex;gap:6px;flex-wrap:wrap}
 nav{margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:14px}

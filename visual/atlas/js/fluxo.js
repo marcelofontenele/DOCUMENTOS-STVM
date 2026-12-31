@@ -52,9 +52,13 @@ function traceRow(p,r,index){
  const tag=r.tone==="local"?"":`<span class="tag verdict ${r.tone}">${meaning[r.tone]}</span>`;
  return `<div class="hop ${r.tone}" id="elo-${r.key}">
   <div class="pair"><b>${r.from}</b><i>→</i><b>${r.to}</b><small>${index} · ${r.medium}</small></div>
-  <div>${outgoing?`<h3>${r.title}</h3>`:""}<div class="transport"><small class="${r.verb==="SQS"?"sqs":r.verb==="FIX"?"fix":""}">${r.verb}</small><code>${r.path}</code></div>
+  <div><h3>${tituloSimples[r.key]||r.title}</h3>
+  <p class="plain-lead">${leitura[r.key]||r.note}</p>
+  <details class="technical" ${$("traceFind").value.trim()?"open":""}><summary>Ver comunicação técnica</summary><div class="inside">
+  <b>${r.title}</b><div class="transport"><small class="${r.verb==="SQS"?"sqs":r.verb==="FIX"?"fix":""}">${r.verb}</small><code>${r.path}</code></div>
   <p>${r.note}</p>${dlq?`<div class="sourceLine">DLQ · ${dlq}</div>`:""}
   <div class="sourceLine">${r.source||p.source}${page?" · "+page:""}</div>
+  </div></details>
   ${tag}<button class="check" aria-controls="${key}" aria-expanded="false" aria-label="Analisar ${index}: ${r.question}">Analisar etapa ↘</button>
   <a class="map-link" href="index.html?elo=${r.key}&origem=${$("route").value}&produto=${$("product").value}">Ver no diagrama ↗</a></div>
   <section class="review" id="${key}" hidden>

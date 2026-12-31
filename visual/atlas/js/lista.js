@@ -5,14 +5,15 @@ function list(){
  const ids=(rules?[...issues,...order.filter(id=>!issues.includes(id))]:order)
   .filter(id=>{
    const c=cards[id];
-   return fold([c.title,c.actor,c.short,c.symptom,c.test,c.evidence,c.actual,c.source,rules?c.verdict+" "+c.expected:c.check].join(" ")).includes(query);
+   return fold([orientacoes[id],c.title,c.actor,c.short,c.symptom,c.test,c.evidence,c.actual,c.source,c.verdict,c.expected,c.check].join(" ")).includes(query);
   });
- $("count").textContent=`${ids.length} tópicos`;
+ $("count").textContent=ids.length===1?"1 tópico":`${ids.length} tópicos`;
  $("results").innerHTML=ids.map((id,i)=>{
   const c=cards[id];
-  return `<details id="topic-${id}" ${i===0?"open":""}><summary>${rules?badge(c.verdict):`<span class="tag info">${c.short}</span>`}${!rules&&c.symptom?c.symptom:c.title} · ${c.actor}</summary><div class="inside">${body(c)}</div></details>`;
+  return `<details id="topic-${id}" ${i===0?"open":""}><summary>${rules?badge(c.verdict):""}${!rules&&c.symptom?c.symptom:c.title} · ${c.actor}</summary><div class="inside">${body(c)}<div class="sources">${c.short}</div></div></details>`;
  }).join("")||"<p>Nenhum tópico encontrado. Tente um código ou produto.</p>";
  $("expand").disabled=!ids.length;
+ if(query)$("results").querySelector(".technical")?.setAttribute("open","");
  syncExpand();
 }
 function syncExpand(){

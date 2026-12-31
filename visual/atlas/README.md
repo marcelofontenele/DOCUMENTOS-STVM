@@ -5,6 +5,15 @@ Abra `index.html` no navegador. O atlas usa caminhos relativos e scripts clássi
 
 ## Onde atualizar
 
+O sino no cabeçalho conta uma vez cada ficha não encerrada no último levantamento local.
+Não há leitura de produção nem marcação de avisos lidos. Os destinos vêm dos vínculos do catálogo;
+comparações e pontos de investigação não são atalhos para ocorrências comprovadas.
+
+As explicações em linguagem comum são adicionais. Para atualizar um texto, use o ID do problema em
+`js/problemas.js`, o tópico em `js/cartoes.js` ou o ID da comunicação em `js/leitura-entrada.js` e
+`js/leitura-saida.js`. O conteúdo técnico continua disponível nos detalhes e participa da busca.
+Use `node visual/atlas/validar-linguagem.cjs` para conferir cobertura e preservação do acervo de `6be9024`.
+
 | Conteúdo | Local |
 | --- | --- |
 | Escolha entre entrada e saída | `index.html` |

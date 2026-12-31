@@ -10,10 +10,13 @@ function ficha(p){
  const links=p.links.map(l=>`<a href="${problemUrl(p,l)}"><b>${scopeName[l[0]]} · ${linkType(p,l)}</b>${l[2]} ↗</a>`).join("");
  const coverage=p.contexts?p.contexts.map(c=>`${c.scope}: ${c.product}`).join(" · "):`${problemScope(p)} · ${p.product}`;
  return `<details id="${p.id}">
-  <summary><span class="mono">${p.id}</span><span>${p.title}<small>${coverage} · ${p.status}</small></span>
+  <summary><span class="mono">${p.id}</span><span>${explicacoes[p.id]?.[0]||p.title}<small>${coverage} · ${p.status}</small></span>
    <span class="tag priority-${severityOrder.indexOf(p.severity)}">${p.severity}</span></summary>
   <div class="inside">
    <div class="label">${p.status} · ${p.apps.join(" / ")}</div>
+   ${leituraProblema(p)}
+   ${links?`<div class="index">${links}</div>`:"<p>Sem elo confirmado. O problema permanece apenas no catálogo.</p>"}
+   ${explicacoes[p.id]?`<details class="technical"><summary>Ver evidências técnicas e histórico</summary><div class="inside"><b>${p.title}</b>`:""}
    <h3>${p.impact}</h3>
    <p>${p.evidence}</p>${p.detail?`<p>${p.detail}</p>`:""}
    <div class="clue">${p.limit}</div>
@@ -22,9 +25,9 @@ function ficha(p){
     <div><h3>Antes de repetir</h3><p>${p.retry}</p></div>
     <div><h3>Teste sugerido</h3><p>${p.test}</p></div>
    </div>
-   ${links?`<div class="index">${links}</div>`:"<p>Sem elo confirmado. O problema permanece apenas no catálogo.</p>"}
    <div class="sources">Recuperação · ${p.recovery} · Fonte inicial: ${p.source}</div>
    ${historyBlock(p)}
+   ${explicacoes[p.id]?"</div></details>":""}
   </div></details>`;
 }
 for(const [key,label] of Object.entries(fields)){
@@ -57,6 +60,7 @@ function openProblem(){
   render();
  }
  $(id).open=true;
+ $(id).querySelector("summary").focus({preventScroll:true});
  $(id).scrollIntoView();
 }
 addEventListener("hashchange",openProblem);

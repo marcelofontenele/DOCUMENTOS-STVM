@@ -55,6 +55,8 @@ async function open(page){
  const url=new URL(page,pathToFileURL(path.join(__dirname,"index.html"))).href;
  await send("Page.navigate",{url});
  await until(`location.href===${JSON.stringify(url)}&&document.readyState==="complete"&&document.querySelector("footer")!==null`);
+ await until(`!!document.getElementById("bell")`);
+ assert(await js(`document.querySelectorAll('#bell').length===1&&document.getElementById("noticePanel").hidden`),page);
  assert.equal(await js("document.documentElement.scrollWidth-document.documentElement.clientWidth"),0,page);
 }
 async function checkDiagram(area){
@@ -150,19 +152,28 @@ async function checkIssues(width){
   }
   await open("problemas/index.html");
  }
+ await js(`$('query').value='PortabilityAccountResolver';render();$('bell').click();document.querySelector('[data-notice="M19"]').focus()`);
+ assert(await js(`!$('M19')&&document.activeElement.dataset.notice==='M19'`));
+ await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Enter",code:"Enter",text:"\r",windowsVirtualKeyCode:13});
+ await send("Input.dispatchKeyEvent",{type:"keyUp",key:"Enter",code:"Enter",windowsVirtualKeyCode:13});
+ await until(`$('M19')?.open&&document.activeElement===$('M19').querySelector("summary")`);
  await js(`$('query').value="ebvmf0307";$('query').dispatchEvent(new Event("input",{bubbles:true}))`);
  assert(await js(`$('issues').children.length===1&&!!$('M19')&&!$('M19').querySelector("a[href*='elo=']")`));
  await js(`$('filter-scope').value="Entrada";render()`);
  assert(await js(`$('issues').innerText.includes("Nenhum problema")`));
  await js(`$('issueFilters').reset()`);
  await until(`!!$('C1')&&!!$('C2')`);
- assert.equal(await js(`document.querySelectorAll('#issues details').length`),20);
+ assert.equal(await js(`document.querySelectorAll('#issues > details').length`),20);
  await js(`$('filter-scope').value='Entrada';$('filter-product').value='RV';$('filter-apps').value='Renda Variável';$('filter-status').value='Divergência comprovada';render()`);
  assert(await js(`$('issues').innerText.includes('Nenhum problema')`));
  await js(`$('filter-scope').value='Saída';render()`);
  assert(await js(`!!$('FIX04')&&$('issues').children.length===1`));
  await js(`$('issueFilters').reset()`);
  await until(`!!$('A13')`);
+ await js(`$('A5').open=true`);
+ assert(await js(`$('A5').innerText.includes("cinco pedidos")&&!$('A5').innerText.includes("PortabilityAccountResolver")`));
+ await js(`$('A5').querySelector('details').open=true`);
+ assert(await js(`$('A5').innerText.includes("PortabilityAccountResolver")`));
  await js(`$('A13').open=true;$('A15').open=true;$('M19').open=true`);
  assert.equal(await js("document.documentElement.scrollWidth-document.documentElement.clientWidth"),0);
  await open("problemas/index.html#A21");
@@ -200,6 +211,19 @@ async function test(){
  for(const width of [1440,1024,390]){
   await send("Emulation.setDeviceMetricsOverride",{width,height:900,deviceScaleFactor:1,mobile:false});
   await open("index.html");
+  await until(`!!document.getElementById("bell")`);
+  assert.equal(await js(`document.querySelector("#bell b").textContent`),"20");
+  await js(`document.getElementById("bell").focus();document.getElementById("bell").click();document.querySelector('[data-notice="FIX04"]').click()`);
+  assert(await js(`document.querySelector('[data-notice="FIX04"]').parentElement.querySelectorAll("a").length===4`));
+  assert(await js(`document.getElementById("noticePanel").getBoundingClientRect().left>=0&&document.documentElement.scrollWidth===document.documentElement.clientWidth`));
+  await send("Input.dispatchKeyEvent",{type:"keyDown",key:"Escape",code:"Escape",windowsVirtualKeyCode:27});
+  await until(`document.getElementById("noticePanel").hidden&&document.activeElement.id==="bell"`);
+  await js(`document.getElementById("bell").click();document.querySelector("main").click()`);
+  assert(await js(`document.getElementById("noticePanel").hidden`));
+  await js(`document.getElementById("bell").click();document.querySelector('[data-notice="A5"]').click()`);
+  await until(`typeof chosen!=="undefined"&&chosen==="prazo-recusar"`);
+  assert(await js(`$('panelBody').innerText.includes("cinco pedidos de saída")&&$('panelBody').innerText.includes("570 registros")`));
+  await open("index.html");
   assert(await js(`!!document.querySelector('a[href="problemas/index.html"]')`));
   await checkIssues(width);
   await open("index.html");
@@ -209,14 +233,32 @@ async function test(){
     await open(`${area}/${page}.html`);
     assert.equal(await js(`document.querySelectorAll("nav a").length`),6);
     if(page==="diagnostico"||page==="b3"){
+     assert.equal(await js(`document.querySelectorAll('#results .plain-lead').length`),24);
      assert.equal(await js(`$('results').children.length`),24);
+     if(area==="entrada"){
+      const term=page==="b3"?"webhookStatusDestination":"duplo comando";
+      await js(`$('find').value='${term}';list()`);
+      assert(await js(`$('results').innerText.includes('${term}')`));
+     }
      await js(`$('expand').click();$('find').value="0004";list()`);
      assert(await js(`!!$('results').querySelector("details")`));
     }
+    if(page==="producao"){
+     assert(await js(`document.querySelector('.sheet h2').innerText.includes('enviou o aviso de sucesso')`));
+     assert.equal(await js(`document.querySelectorAll('.case-reading').length`),area==="entrada"?2:7);
+     await js(`document.querySelector('.incident .technical').open=true`);
+     assert(await js(`document.querySelector('.incident .technical').innerText.includes("0004")`));
+    }
     if(page==="fluxo"){
      await until("document.querySelector('.check')!==null");
+     if(area==="entrada")assert(await js(`$('elo-abrir-invalido').querySelector('h3').textContent.startsWith("E se")&&$('elo-abrir-invalido').innerText.includes("código esperado, 200")`));
+     assert(await js(`!!document.querySelector('.hop .plain-lead')&&!document.querySelector('.hop .technical').open`));
+     await js(`document.querySelector('.hop .technical summary').click()`);
+     assert(await js(`document.querySelector('.hop .technical').open&&!!document.querySelector('.hop .technical code')`));
      await js(`document.querySelector('.check').click()`);
      assert(await js(`!!document.querySelector('.review:not([hidden])')`));
+     await js(`$('traceFind').value="custody/portability/";refresh()`);
+     assert(await js(`!!document.querySelector('.hop .technical[open]')`));
      if(area==="saida"){
       await js(`$('traceFind').value="cessiónaria";refresh()`);
       assert(await js(`!!$('elo-cotas-selecionar')`));

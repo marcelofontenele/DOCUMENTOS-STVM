@@ -148,11 +148,11 @@ function renderBox(row){
  card.className="map-node "+(row.parent?"halt":row.expected?"expected":row.tone);
  const verdict=row.parent?"Condição":row.expected?"Referência":["aprovar-sucesso","fecho-cedo"].includes(row.key)?"× Sequência em PRD":meaning[row.tone];
  const actor=row.actor||`${row.from} → ${row.to}`;
- const note=row.expected?norm.text:row.note;
+ const note=row.expected?norm.text:leitura[row.key]||row.note;
  const showNote=row.expected||row.parent||level==="processamento";
  card.innerHTML=`<button class="node-main" data-inspect="${row.key}">
   <span class="node-meta"><span>${icon} ${code}</span><span>${verdict}</span></span>
-  <span class="actor">${actor}</span><strong>${row.title}</strong>
+  <span class="actor">${actor}</span><strong>${row.expected?row.title:tituloSimples[row.key]||row.title}</strong>
   ${row.parent||row.expected?"":`<code>${row.path.replaceAll("/","/<wbr>")}</code>`}
   ${showNote?`<span class="node-note">${note}</span>`:""}
   ${!row.expected&&statusHints[row.key]?`<span class="signal">${statusHints[row.key]}</span>`:""}
@@ -337,7 +337,7 @@ function inspectBox(key,tab="como"){
  $("inspector").hidden=false;
  const tabs={como:"Fluxo",regra:"Regra B3",codigo:"Código",prd:"Produção",diagnostico:"Diagnóstico"};
  const copy={
-  como:`<p>${row.note}</p><h3>Contexto</h3><p>${source.phase.context}</p>
+  como:`<p>${leitura[key]||row.note}</p><h3>Contexto</h3><p>${source.phase.context}</p>
    ${relations(key,"to")}${relations(key,"from")}
    ${stops[id]?`<h3>${stops[id][0]}</h3><p>${stops[id][1]}</p>`:""}
    <p>As opções dependem das condições do pedido. Elas não representam uma sequência obrigatória.</p>`,
@@ -347,7 +347,7 @@ function inspectBox(key,tab="como"){
    <div class="sources">${cards[norm.topic].source}</div>`:
    `<p>Não associamos uma obrigação específica da B3 a esta etapa. O contrato interno não é uma regra oficial.</p>
     <a href="guia.html#basis">Consultar as fontes →</a>`,
-  codigo:`<h3>${source.from} → ${source.to}</h3><code>${source.verb} ${source.path}</code>
+  codigo:`<h3>${source.title}</h3><p>${source.from} → ${source.to}</p><code>${source.verb} ${source.path}</code>
    ${source.verb==="SQS"&&dlqs.has(source.path)?`<h3>Fila de erro</h3><code>${dlqs.get(source.path)}</code>`:""}
    <p>${source.note}</p><div class="sources">${source.source||source.phase.source}</div>`,
   prd:`<h3>${$("evidence").value?productionCases[$("evidence").value].name:"Evidências disponíveis"}</h3>
@@ -365,7 +365,7 @@ function inspectBox(key,tab="como"){
  const verdict=earlySuccess||id==="fecho-cedo"?"× Conclusão antecipada · observada em produção":
   source.tone==="no"?"× Divergência na implementação analisada":
   source.tone==="local"?"○ Etapa interna da Toro":meaning[source.tone];
- $("panelBody").innerHTML=`<h2>${row.title}</h2><div class="tag verdict ${source.tone}">${verdict}</div>
+ $("panelBody").innerHTML=`<h2>${row.expected?row.title:tituloSimples[key]||row.title}</h2><div class="tag verdict ${source.tone}">${verdict}</div>
   ${earlySuccess?`<p>Em duas entradas de Fundos, nós enviamos a 0004 antes de validar os itens. A sessão FIX local aceitou o envio, mas isso não comprova que a B3 aceitou a conclusão.</p>`:""}
   <p>${row.actor||`${source.from} → ${source.to}`}</p>
   <div class="map-tabs">${Object.entries(tabs).map(([t,label])=>`<button data-panel="${t}" aria-pressed="${tab===t}">${label}</button>`).join("")}</div>

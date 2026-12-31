@@ -1,4 +1,12 @@
 "use strict";
+main.querySelector("nav").insertAdjacentHTML("afterend",`<section class="sheet">
+ <div class="label">Como acompanhar uma transferência</div>
+ <h2>${outgoing?"O investimento já saiu da conta?":"O investimento já chegou à conta?"}</h2>
+ <p class="plain-lead">O protocolo identifica o pedido inteiro. Um único pedido pode incluir vários investimentos.
+ A B3 identifica cada item com um código chamado CommonID. Confira primeiro o pedido e depois cada item no Painel Geral do Extranet, a ferramenta da equipe da Toro.</p>
+ <p>${outgoing?"Para confirmar a saída, compare a decisão da equipe com a movimentação na B3 e a baixa na conta. Um ativo liberado para movimentação não é necessariamente um ativo transferido.":"Para confirmar a entrada, compare a confirmação da outra instituição com o crédito na conta. Na renda fixa, a equipe ainda pode precisar registrar o título no Virtual Open, o sistema que controla essa posição."}</p>
+ <p><a href="diagnostico.html">Descobrir quem precisa agir →</a></p>
+ </section>`);
 $("docs").innerHTML=[link("README.md","Índice e ressalvas"),link(roteiro,"Roteiro de certificação 1.6"),link(lista,"Lista externa RCVM 210 · 1.39 (a definir), aba 65"),link(catalogo,"Catálogo iMercado RCVM 210 1.7")].join(" · ");
 $("states").innerHTML=`<p><b>Protocolo</b> · 1 Aguardando aprovação · 2 Solicitação aprovada · 3 Solicitação recebida · 4 Em análise · 5 Em processamento · 6 Finalizada · 7 Recusada · 8 Cancelada · 9 Autorização rejeitada · 10 Aguardando aprovação contraparte · 11 Aguardando confirmação de recusa · 12 Aguardando efetivação.</p><br>
  <p><b>Ativo</b> · 1 Pendente · 2 Cancelado · 3 Aprovado · 4 Recusado · 5 Em processamento · 6 Transferido · 7 Falha.</p><br>
