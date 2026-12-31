@@ -1,5 +1,0 @@
-GET /api/assets-transactions/v1/portabilities?
-documentNumber=00011122299&
-documentTypeName=CPF&
-requestDate=2026-06-10&
-transactionTypeCode=1&page=1
